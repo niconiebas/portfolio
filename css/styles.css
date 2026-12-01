@@ -1796,7 +1796,15 @@ img {
   margin-top: 4px;
 }
 
-.ux-project-open-btn {
+.ux-project-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ux-project-open-btn,
+.ux-project-live-btn {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1806,12 +1814,24 @@ img {
   border-radius: 9999px;
   border: 1px solid var(--ink);
   color: var(--ink);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-out);
 }
 
 .ux-project-open-btn:hover {
   background: var(--ink);
   color: var(--bg);
+}
+
+.ux-project-live-btn {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.ux-project-live-btn:hover {
+  background: #2b2b2b;
+  transform: translateY(-1px);
 }
 
 .ux-screens-grid {
@@ -2209,11 +2229,44 @@ img {
   margin-bottom: 8px;
 }
 
+.modal-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .modal-title {
   font-size: clamp(1.45rem, 2.8vw, 2.1rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  margin-bottom: 14px;
+  margin-bottom: 0;
+}
+
+.modal-live-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 15px;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.modal-live-link:hover {
+  background: #2b2b2b;
+  transform: translateY(-1px);
+}
+
+.modal-live-link[hidden] {
+  display: none;
 }
 
 .modal-body {

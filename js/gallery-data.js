@@ -3,7 +3,7 @@
    - 52 Social Media Graphics (50 optimized JPGs + 2 AVIFs, exact ratios)
    - 10 Video Editing & Motion Reels (muted-by-default carousel + lightbox)
    - 13 Branding Logos (optically normalized scale per logo, #161616 treatment)
-   - 6 UX/UI & Web Projects (Freelance Report, Nike Prototype, SilverSwap, Dando, Guaurdería, miBondi)
+   - 7 UX/UI & Web Projects (Nika Studio, Freelance Report, Nike Prototype, SilverSwap, Dando, Guaurdería, miBondi)
    ========================================================================== */
 
 window.PORTFOLIO_ASSETS = {
@@ -93,8 +93,19 @@ window.PORTFOLIO_ASSETS = {
 
   uxuiProjects: [
     {
-      key: 'report',
+      key: 'nika',
       num: '01',
+      year: '2026',
+      url: 'https://nika-studio.netlify.app/',
+      tools: ['Figma', 'HTML / CSS / JS', 'Generative AI', 'Netlify'],
+      images: [
+        { src: 'assets/uxui_web/nika_studio.jpg', alt: 'Nika Studio — Portada & Web Design 2026' },
+        { src: 'assets/uxui_web/nika_ia_gestor.jpg', alt: 'Nika Studio — Asistente Conversacional Nika AI' }
+      ]
+    },
+    {
+      key: 'report',
+      num: '02',
       year: '2025',
       tools: ['Figma', 'Framer', 'Photoshop', 'Visual Design'],
       images: [
@@ -104,7 +115,7 @@ window.PORTFOLIO_ASSETS = {
     },
     {
       key: 'nike',
-      num: '02',
+      num: '03',
       year: '2025',
       tools: ['Figma', 'Photoshop', 'Generative AI', 'Prototyping'],
       images: [
@@ -115,7 +126,7 @@ window.PORTFOLIO_ASSETS = {
     },
     {
       key: 'silverswap',
-      num: '03',
+      num: '04',
       year: '2024',
       tools: ['Figma', 'Illustrator', 'Photoshop', 'Web3 UI'],
       images: [
@@ -125,7 +136,7 @@ window.PORTFOLIO_ASSETS = {
     },
     {
       key: 'dando',
-      num: '04',
+      num: '05',
       year: '2023',
       tools: ['Figma', 'Illustrator', 'Prototyping', 'Mobile UI'],
       images: [
@@ -136,7 +147,7 @@ window.PORTFOLIO_ASSETS = {
     },
     {
       key: 'guaurderia',
-      num: '05',
+      num: '06',
       year: '2023',
       tools: ['Figma', 'Illustrator', 'Photoshop', 'UX Research'],
       images: [
@@ -147,7 +158,7 @@ window.PORTFOLIO_ASSETS = {
     },
     {
       key: 'mibondi',
-      num: '06',
+      num: '07',
       year: '2022',
       tools: ['Figma', 'Illustrator', 'UX/UI Design', 'Prototyping'],
       images: [

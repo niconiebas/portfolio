@@ -451,7 +451,7 @@
       if (unmute) {
         ref.userPaused = false;
         ref.playBtn.classList.remove('is-paused');
-        ref.video.play().catch(() => {});
+        ref.video.play().catch(() => { });
       }
     });
     syncGlobalMutePillLabel();
@@ -478,7 +478,7 @@
     videoLightboxCaption.textContent = `${String(videoLightboxIndex + 1).padStart(2, '0')} / ${String(videoItems.length).padStart(2, '0')} — ${item.title}`;
     videoLightbox.hidden = false;
     document.body.style.overflow = 'hidden';
-    videoLightboxPlayer.play().catch(() => {});
+    videoLightboxPlayer.play().catch(() => { });
   }
 
   function closeVideoLightbox() {
@@ -587,7 +587,7 @@
         if (video.paused) {
           ref.userPaused = false;
           playBtn.classList.remove('is-paused');
-          video.play().catch(() => {});
+          video.play().catch(() => { });
         } else {
           ref.userPaused = true;
           playBtn.classList.add('is-paused');
@@ -643,7 +643,7 @@
       const lightboxOpen = videoLightbox && !videoLightbox.hidden;
       videoSlideRefs.forEach((ref, idx) => {
         if (panelVisible && !lightboxOpen && ref.isVisible && !ref.userPaused) {
-          ref.video.play().catch(() => {});
+          ref.video.play().catch(() => { });
         } else {
           if (!ref.video.paused) ref.video.pause();
           if (activeUnmutedIndex === idx && (!panelVisible || !ref.isVisible)) {
@@ -879,6 +879,7 @@
   const modalThumbs = document.getElementById('modal-thumbs');
   const modalEyebrow = document.getElementById('modal-eyebrow');
   const modalTitle = document.getElementById('modal-title');
+  const modalLiveLink = document.getElementById('modal-live-link');
   const modalBody = document.getElementById('modal-body');
   const modalTools = document.getElementById('modal-tools');
   const modalTags = document.getElementById('modal-tags');
@@ -890,6 +891,16 @@
     modalEyebrow.textContent = `${tData.role} · ${project.year}`;
     modalTitle.textContent = tData.title;
     modalBody.textContent = tData.full;
+
+    if (modalLiveLink) {
+      if (project.url) {
+        modalLiveLink.href = project.url;
+        modalLiveLink.hidden = false;
+      } else {
+        modalLiveLink.removeAttribute('href');
+        modalLiveLink.hidden = true;
+      }
+    }
 
     // Populate Tools Used
     modalTools.innerHTML = '';
@@ -966,14 +977,28 @@
         <p class="ux-project-short" data-i18n="work.ux.${project.key}.short"></p>
       `;
 
+      const actionsWrap = document.createElement('div');
+      actionsWrap.className = 'ux-project-actions';
+
+      if (project.url) {
+        const liveLink = document.createElement('a');
+        liveLink.href = project.url;
+        liveLink.target = '_blank';
+        liveLink.rel = 'noopener noreferrer';
+        liveLink.className = 'ux-project-live-btn';
+        liveLink.setAttribute('data-i18n', 'work.visitSiteHint');
+        actionsWrap.appendChild(liveLink);
+      }
+
       const openBtn = document.createElement('button');
       openBtn.type = 'button';
       openBtn.className = 'ux-project-open-btn';
       openBtn.setAttribute('data-i18n', 'work.viewDetailsHint');
       openBtn.addEventListener('click', () => openUxProjectModal(project, 0));
+      actionsWrap.appendChild(openBtn);
 
       head.appendChild(titleWrap);
-      head.appendChild(openBtn);
+      head.appendChild(actionsWrap);
 
       const grid = document.createElement('div');
       const countClass = project.images.length === 1 ? 'ux-screens-grid--1' : project.images.length === 2 ? 'ux-screens-grid--2' : 'ux-screens-grid--3';

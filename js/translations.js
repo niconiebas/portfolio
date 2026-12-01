@@ -89,7 +89,7 @@ window.TRANSLATIONS = {
       allUxuiTitle: 'UX/UI & Diseño Web',
       allUxuiDesc:
         'Diseño aplicaciones móviles, reportes interactivos y sitios web combinando identidad visual, tipografía, color y sistemas de componentes claros y fáciles de usar.',
-      allUxuiCta: 'Explorar 6 proyectos →',
+      allUxuiCta: 'Explorar 7 proyectos →',
 
       socialHeading: 'Social Media & Graphic Design',
       socialDesc: 'Campañas visuales, spotlights de artistas, piezas para gaming y arte conceptual. Deslizá con las flechas o arrastrá con el mouse.',
@@ -106,8 +106,16 @@ window.TRANSLATIONS = {
       toolsUsedLabel: 'HERRAMIENTAS UTILIZADAS',
       deliverablesLabel: 'ENTREGABLES',
       viewDetailsHint: 'Ver proyecto ↗',
+      visitSiteHint: 'Visitar web ↗',
 
       ux: {
+        nika: {
+          title: 'NIKA STUDIO — WEB DESIGN & AI',
+          role: 'Estudio Propio · Branding, Web Design & Asistente IA',
+          short: 'Sitio web de mi estudio de branding y diseño web a medida, con asistente de IA integrado para responder dudas y orientar presupuestos al instante.',
+          full: 'Nika Studio es la web oficial de mi estudio de dirección de arte, branding y desarrollo web a medida en Buenos Aires — pensada sin plantillas genéricas y con entrega ágil para Landing Pages, Sitios Institucionales y Sitios a Medida. Integra Nika AI, un asistente conversacional con inteligencia artificial que resuelve consultas sobre servicios, plazos y formatos recomendados en tiempo real antes de pedir presupuesto, junto a soporte bilingüe ES/EN y contacto directo.',
+          deliverables: ['Web Design & Development', 'Asistente IA (Nika AI)', 'Branding & Art Direction', 'Responsive ES / EN']
+        },
         report: {
           title: 'STATE OF VIDEO GAME FREELANCING 2025',
           role: 'Devoted Fusion · Web Report & Visual Design',
@@ -304,7 +312,7 @@ window.TRANSLATIONS = {
       allUxuiTitle: 'UX/UI & Web Design',
       allUxuiDesc:
         'Mobile apps, interactive reports, and websites blending visual identity, typography, color, and intuitive component systems built for real users.',
-      allUxuiCta: 'Explore 6 projects →',
+      allUxuiCta: 'Explore 7 projects →',
 
       socialHeading: 'Social Media & Graphic Design',
       socialDesc: 'Visual campaigns, gaming spotlights, editorial carousels, and digital concept art. Use the arrows or drag horizontally to browse.',
@@ -321,8 +329,16 @@ window.TRANSLATIONS = {
       toolsUsedLabel: 'TOOLS USED',
       deliverablesLabel: 'DELIVERABLES',
       viewDetailsHint: 'View case ↗',
+      visitSiteHint: 'Visit live site ↗',
 
       ux: {
+        nika: {
+          title: 'NIKA STUDIO — WEB DESIGN & AI',
+          role: 'Own Studio · Branding, Web Design & AI Assistant',
+          short: 'Official website for my custom branding & web design studio, featuring a built-in AI assistant that answers service and quote questions instantly.',
+          full: 'Nika Studio is the web home of my Buenos Aires-based art direction, branding, and custom web design studio — built without generic templates for agile delivery across Landing Pages, Institutional Sites, and Custom Web builds. It integrates Nika AI, a conversational AI assistant that helps prospective clients clarify services, turnaround times, and ideal formats in real time before requesting a quote, alongside ES/EN switching and direct contact flows.',
+          deliverables: ['Web Design & Development', 'AI Assistant (Nika AI)', 'Branding & Art Direction', 'Responsive ES / EN']
+        },
         report: {
           title: 'STATE OF VIDEO GAME FREELANCING 2025',
           role: 'Devoted Fusion · Web Report & Visual Design',
