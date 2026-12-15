@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicolás Niebas Petruzzelli — Creative Lead · Visual Designer · Branding</title>
+  <title>Nicolás Niebas Petruzzelli — Senior Visual & Graphic Designer · Branding · UI</title>
   <meta name="description"
-    content="Portfolio de Nicolás Niebas Petruzzelli — Creative Lead, Sr. Visual Designer, UI Designer & Branding basado en Buenos Aires, Argentina." />
+    content="Portfolio de Nicolás Niebas Petruzzelli — Senior Visual & Graphic Designer, Branding & UI basado en Buenos Aires, Argentina." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/png" href="assets/NN-Logo.png" />
 
@@ -17,7 +17,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=8" />
 </head>
 
 <body>
@@ -53,9 +53,11 @@
       <!-- Center Navigation Links -->
       <ul class="nav-links" role="list">
         <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">SOBRE MÍ</a></li>
-        <li><a href="#work" class="nav-link" data-section="work" data-i18n="nav.work">MI TRABAJO</a></li>
+        <li><a href="#work" class="nav-link" data-section="work" data-i18n="nav.work">TRABAJOS</a></li>
         <li><a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">EXPERIENCIA</a>
         </li>
+        <li><a href="./assets/CV_Nicolas_Niebas_EN.pdf" download class="nav-link nav-link--resume"
+            data-i18n="nav.resume">CV</a></li>
       </ul>
 
       <!-- Right Controls: Language Switcher + Email Pill -->
@@ -83,8 +85,10 @@
     <!-- Mobile Dropdown Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="#about" class="mobile-link" data-i18n="nav.about">SOBRE MÍ</a>
-      <a href="#work" class="mobile-link" data-i18n="nav.work">MI TRABAJO</a>
+      <a href="#work" class="mobile-link" data-i18n="nav.work">TRABAJOS</a>
       <a href="#experience" class="mobile-link" data-i18n="nav.experience">EXPERIENCIA</a>
+      <a href="./assets/CV_Nicolas_Niebas_EN.pdf" download class="mobile-link mobile-link--resume"
+        data-i18n="hero.downloadCv">Descargar CV (PDF)</a>
       <div class="mobile-drawer-footer">
         <div class="lang-switch lang-switch--mobile" role="group" aria-label="Selector de idioma">
           <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
@@ -143,12 +147,16 @@
           </div>
         </div>
 
-        <!-- Lateral Metadata Columns: Left (Roles + Fading Tools Marquee) & Right (Full Name) -->
+        <!-- Lateral Metadata Columns: Left (Roles + Value Prop + Tools Marquee) & Right (Full Name) -->
         <div class="hero-meta-row">
           <div class="hero-meta-left">
-            <span class="meta-kicker" data-i18n="hero.disciplinesLabel">DISCIPLINAS</span>
+            <span class="meta-kicker" data-i18n="hero.disciplinesLabel">ROL & ENFOQUE</span>
             <p class="hero-roles" data-i18n="hero.roles">
-              CREATIVE LEAD — VISUAL DESIGNER — BRANDING
+              SENIOR VISUAL & GRAPHIC DESIGNER · BRANDING · UI
+            </p>
+            <p class="hero-value-prop" data-i18n="hero.valueProp">
+              +11 años ayudando a agencias internacionales, startups y marcas a escalar mediante campañas de alto
+              impacto, sistemas de identidad y productos digitales claros.
             </p>
 
             <!-- Fading Horizontal Tools & Stack Marquee -->
@@ -194,10 +202,15 @@
           <span class="crosshair" aria-hidden="true"></span>
         </div>
 
-        <a href="#about" class="hero-scroll-cue" aria-label="Ir a Sobre Mí">
-          <span data-i18n="hero.scroll">EXPLORAR</span>
-          <span class="scroll-line" aria-hidden="true"></span>
-        </a>
+        <div class="hero-cta-group">
+          <a href="#work" class="hero-scroll-cue" aria-label="Explorar trabajos seleccionados">
+            <span data-i18n="hero.scroll">EXPLORAR</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+          <a href="./assets/CV_Nicolas_Niebas_EN.pdf" download class="hero-cv-btn" data-i18n="hero.downloadCv">
+            Descargar CV (PDF)
+          </a>
+        </div>
 
         <div class="swiss-marker swiss-marker--clock" aria-live="off">
           <span class="live-dot" aria-hidden="true"></span>
@@ -296,70 +309,83 @@
           </div>
         </div>
 
-        <!-- Software Usage Balance (Editorial rounded vertical meter grid) -->
+        <!-- Software & Stack (Categorized Specialization Cards — No Percentage Bars) -->
         <div class="software-block reveal">
           <div class="software-head">
-            <span class="mini-heading" data-i18n="about.softwareTitle">USO DE SOFTWARE</span>
+            <span class="mini-heading" data-i18n="about.softwareTitle">SOFTWARE & STACK</span>
             <p class="software-desc" data-i18n="about.softwareDesc">
-              Balance de experiencia y dominio en los programas de diseño que utilizo a diario.
+              Herramientas organizadas por especialidad que utilizo a diario en producción real.
             </p>
           </div>
 
-          <div class="software-grid" role="list" aria-label="Nivel de experiencia en software de diseño">
-            <div class="software-item" role="listitem" style="--level: 96%;">
-              <span class="software-pct">96%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/ps_icon.avif" alt="Adobe Photoshop"
-                  width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">Photoshop</span>
+          <div class="stack-groups-grid" role="list" aria-label="Software y stack por especialidad">
+            <div class="stack-group-card" role="listitem">
+              <h3 class="stack-group-title" data-i18n="about.stackGroups.visual">Core Visual & Brand</h3>
+              <div class="stack-pills">
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/ps_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Adobe Photoshop</span>
+                </span>
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/ai_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Adobe Illustrator</span>
+                </span>
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/figma_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Figma</span>
+                </span>
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/lr_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Adobe Lightroom</span>
+                </span>
+              </div>
             </div>
 
-            <div class="software-item" role="listitem" style="--level: 92%;">
-              <span class="software-pct">92%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/figma_icon.avif" alt="Figma"
-                  width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">Figma</span>
+            <div class="stack-group-card" role="listitem">
+              <h3 class="stack-group-title" data-i18n="about.stackGroups.web">Web & Interactive</h3>
+              <div class="stack-pills">
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/framer_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Framer</span>
+                </span>
+                <span class="stack-pill"><span>HTML / CSS</span></span>
+                <span class="stack-pill"><span>WordPress</span></span>
+              </div>
             </div>
 
-            <div class="software-item" role="listitem" style="--level: 90%;">
-              <span class="software-pct">90%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/ai_icon.avif"
-                  alt="Adobe Illustrator" width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">Illustrator</span>
+            <div class="stack-group-card" role="listitem">
+              <h3 class="stack-group-title" data-i18n="about.stackGroups.motion">Motion & 3D</h3>
+              <div class="stack-pills">
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/ae_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Adobe After Effects</span>
+                </span>
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/pr_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Adobe Premiere Pro</span>
+                </span>
+                <span class="stack-pill">
+                  <img src="assets/software_icons/icons/blender_icon.avif" alt="" width="20" height="20" loading="lazy"
+                    decoding="async" />
+                  <span>Blender 3D</span>
+                </span>
+              </div>
             </div>
 
-            <div class="software-item" role="listitem" style="--level: 90%;">
-              <span class="software-pct">90%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/lr_icon.avif" alt="Adobe Lightroom"
-                  width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">Lightroom</span>
-            </div>
-
-            <div class="software-item" role="listitem" style="--level: 82%;">
-              <span class="software-pct">82%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/framer_icon.avif" alt="Framer"
-                  width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">Framer</span>
-            </div>
-
-            <div class="software-item" role="listitem" style="--level: 74%;">
-              <span class="software-pct">74%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/pr_icon.avif"
-                  alt="Adobe Premiere Pro" width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">Premiere Pro</span>
-            </div>
-
-            <div class="software-item" role="listitem" style="--level: 60%;">
-              <span class="software-pct">60%</span>
-              <div class="software-bar-track" aria-hidden="true"><span class="software-bar-fill"></span></div>
-              <div class="software-icon-wrap"><img src="assets/software_icons/icons/ae_icon.avif"
-                  alt="Adobe After Effects" width="40" height="40" loading="lazy" decoding="async" /></div>
-              <span class="software-name">After Effects</span>
+            <div class="stack-group-card" role="listitem">
+              <h3 class="stack-group-title" data-i18n="about.stackGroups.ai">AI-Accelerated Workflow</h3>
+              <div class="stack-pills">
+                <span class="stack-pill"><span>Antigravity</span></span>
+                <span class="stack-pill"><span>Claude AI</span></span>
+                <span class="stack-pill"><span>Gemini</span></span>
+              </div>
             </div>
           </div>
         </div>
@@ -413,7 +439,7 @@
                   Creo piezas visuales de alto impacto, carruseles editoriales, campañas para la industria gaming y arte
                   conceptual digital pensados para destacar en el feed y potenciar cada mensaje.
                 </p>
-                <span class="overview-cta" data-i18n="work.allSocialCta">Explorar 52 piezas →</span>
+                <span class="overview-cta" id="overview-social-cta">Ver 10 destacadas →</span>
               </div>
             </article>
 
@@ -439,7 +465,7 @@
                   Reels, motion graphics, animaciones y piezas audiovisuales para redes y campañas digitales —
                   reproducidos en silencio por defecto para una navegación cómoda.
                 </p>
-                <span class="overview-cta" data-i18n="work.allVideoCta">Explorar 10 videos →</span>
+                <span class="overview-cta" id="overview-video-cta">Ver 5 destacados →</span>
               </div>
             </article>
 
@@ -456,15 +482,15 @@
                   Diseño marcas, logotipos y sistemas visuales a medida para startups, comercios e instituciones —
                   buscando siempre sintetizar la esencia real de cada negocio en una identidad memorable.
                 </p>
-                <span class="overview-cta" data-i18n="work.allBrandingCta">Explorar 13 logos →</span>
+                <span class="overview-cta" id="overview-branding-cta">Ver 6 destacados →</span>
               </div>
             </article>
 
-            <!-- Pillar 04: UX/UI & Web (Featured Screen: Nike x Digimon Figma Prototype Cover) -->
+            <!-- Pillar 04: UX/UI & Web (Featured Screen: Nika Studio Live Web Design) -->
             <article class="overview-card" data-jump-tab="uxui" tabindex="0">
               <div class="overview-visual overview-visual--photo">
-                <img src="assets/uxui_web_optimized/nike_cover_figma.jpg" alt="Nike x Digimon — UX/UI & Web Prototype"
-                  width="1440" height="804" loading="lazy" decoding="async" />
+                <img src="assets/uxui_web/nika_studio.jpg" alt="Nika Studio — Web Design & AI"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
               </div>
               <div class="overview-body">
                 <span class="meta-kicker" data-i18n="work.allUxuiKicker">04 · PRODUCTO DIGITAL</span>
@@ -473,7 +499,7 @@
                   Diseño aplicaciones móviles, reportes interactivos y sitios web combinando identidad visual,
                   tipografía, color y sistemas de componentes claros y fáciles de usar.
                 </p>
-                <span class="overview-cta" data-i18n="work.allUxuiCta">Explorar 7 proyectos →</span>
+                <span class="overview-cta" id="overview-uxui-cta">Ver 4 casos →</span>
               </div>
             </article>
           </div>
@@ -499,7 +525,7 @@
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
                 </button>
-                <span class="carousel-counter" id="social-counter">01 / 52</span>
+                <span class="carousel-counter" id="social-counter">01 / 10</span>
                 <button type="button" class="carousel-arrow-btn" id="social-next" aria-label="Siguiente">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -555,7 +581,7 @@
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
                 </button>
-                <span class="carousel-counter" id="video-counter">01 / 10</span>
+                <span class="carousel-counter" id="video-counter">01 / 05</span>
                 <button type="button" class="carousel-arrow-btn" id="video-next" aria-label="Siguiente">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -584,7 +610,7 @@
                 construida a medida.
               </p>
             </div>
-            <span class="panel-count-badge">13 LOGOS</span>
+            <span class="panel-count-badge" id="branding-count-badge">06 LOGOS</span>
           </div>
 
           <div class="branding-grid" id="branding-grid">
@@ -602,12 +628,22 @@
                 herramientas utilizadas.
               </p>
             </div>
-            <span class="panel-count-badge">07 PROJECTS</span>
+            <span class="panel-count-badge" id="uxui-count-badge">04 CASES</span>
           </div>
 
           <div class="uxui-projects-list" id="uxui-projects-list">
             <!-- Populated dynamically from js/gallery-data.js -->
           </div>
+        </div>
+
+        <!-- Curated Featured vs. Full Archive Toggle Bar -->
+        <div class="work-archive-bar reveal">
+          <span class="work-archive-hint" id="work-archive-hint">
+            Mostrando selección curada para reclutadores y clientes
+          </span>
+          <button type="button" class="work-archive-toggle" id="work-archive-toggle" aria-expanded="false">
+            Ver archivo completo (82 piezas)
+          </button>
         </div>
       </div>
     </section>
@@ -802,6 +838,17 @@
         </div>
         <p class="modal-body" id="modal-body"></p>
 
+        <div class="modal-case-grid" id="modal-case-grid">
+          <div class="modal-case-block">
+            <span class="mini-heading" data-i18n="work.challengeLabel">EL DESAFÍO</span>
+            <p class="modal-case-copy" id="modal-challenge"></p>
+          </div>
+          <div class="modal-case-block">
+            <span class="mini-heading" data-i18n="work.impactLabel">IMPACTO & ALCANCE</span>
+            <p class="modal-case-copy" id="modal-impact"></p>
+          </div>
+        </div>
+
         <div class="modal-meta-grid">
           <div>
             <span class="mini-heading" data-i18n="work.toolsUsedLabel">HERRAMIENTAS UTILIZADAS</span>
@@ -828,24 +875,27 @@
   </div>
 
   <!-- Video Lightbox Modal (Video Editing & Motion Pieces — starts muted by default) -->
-  <div class="lightbox-backdrop" id="video-lightbox" hidden role="dialog" aria-modal="true" aria-label="Reproductor de video">
+  <div class="lightbox-backdrop" id="video-lightbox" hidden role="dialog" aria-modal="true"
+    aria-label="Reproductor de video">
     <button type="button" class="lightbox-close" id="video-lightbox-close" aria-label="Cerrar">✕</button>
-    <button type="button" class="lightbox-nav lightbox-nav--prev" id="video-lightbox-prev" aria-label="Anterior">←</button>
+    <button type="button" class="lightbox-nav lightbox-nav--prev" id="video-lightbox-prev"
+      aria-label="Anterior">←</button>
     <figure class="lightbox-figure lightbox-figure--video">
       <video id="video-lightbox-player" controls playsinline muted loop preload="metadata"></video>
       <figcaption id="video-lightbox-caption"></figcaption>
     </figure>
-    <button type="button" class="lightbox-nav lightbox-nav--next" id="video-lightbox-next" aria-label="Siguiente">→</button>
+    <button type="button" class="lightbox-nav lightbox-nav--next" id="video-lightbox-next"
+      aria-label="Siguiente">→</button>
   </div>
 
   <!-- Toast Notification (Copy Email) -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="js/gallery-data.js?v=7"></script>
-  <script src="js/translations.js?v=6"></script>
+  <script src="js/gallery-data.js?v=8"></script>
+  <script src="js/translations.js?v=7"></script>
   <script src="js/ascii-engine.js"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 
 </html>

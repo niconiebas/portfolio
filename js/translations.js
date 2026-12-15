@@ -1,162 +1,199 @@
 /* ==========================================================================
    BILINGUAL DICTIONARY — ESPAÑOL (ES) / ENGLISH (EN)
-   Natural, idiomatic copy with real case studies & Software Usage labels
+   Polished for international (US / LATAM) Senior Visual & Graphic Designer roles
    ========================================================================== */
 
 window.TRANSLATIONS = {
   es: {
-    pageTitle: 'Nicolás Niebas Petruzzelli — Creative Lead · Visual Designer · Branding',
+    pageTitle: 'Nicolás Niebas Petruzzelli — Senior Visual & Graphic Designer · Branding · UI',
     nav: {
       about: 'SOBRE MÍ',
-      work: 'MI TRABAJO',
-      experience: 'EXPERIENCIA'
+      work: 'TRABAJOS',
+      experience: 'EXPERIENCIA',
+      resume: 'CV'
     },
     stepper: {
       home: 'INICIO',
       about: 'SOBRE MÍ',
-      work: 'MI TRABAJO',
+      work: 'TRABAJOS',
       experience: 'EXPERIENCIA'
     },
     hero: {
-      disciplinesLabel: 'DISCIPLINAS',
-      roles: 'CREATIVE LEAD — VISUAL DESIGNER — BRANDING',
+      disciplinesLabel: 'ROL & ENFOQUE',
+      roles: 'SENIOR VISUAL & GRAPHIC DESIGNER · BRANDING · UI',
+      valueProp:
+        '+11 años ayudando a agencias internacionales, startups y marcas a escalar mediante campañas de alto impacto, sistemas de identidad y productos digitales claros.',
       nameLabel: 'NOMBRE',
-      scroll: 'EXPLORAR'
+      scroll: 'EXPLORAR',
+      downloadCv: 'Descargar CV (PDF)'
     },
     about: {
       title: 'SOBRE MÍ',
       statement:
-        'Soy Nicolás Niebas, Creative Lead, Sr. Visual Designer y UI Designer radicado en Belgrano, Buenos Aires.',
+        'Soy Nicolás Niebas, Senior Visual & Graphic Designer con foco en Branding y UI radicado en Belgrano, Buenos Aires.',
       statYears: 'Años en diseño',
       statProjects: 'Proyectos entregados',
-      statLocation: 'Belgrano · Alcance global',
-      aiHeading: 'IA GENERATIVA & FLUJO DE TRABAJO',
+      statLocation: 'Buenos Aires · Global',
+      aiHeading: 'FLUJO ACELERADO CON IA GENERATIVA',
       aiCopy:
         'Integro herramientas de Inteligencia Artificial Generativa en mi proceso creativo, exploración visual y prototipado digital para potenciar velocidad, iteración y calidad final.',
       aiTag4: 'IA Generativa',
       bio1:
-        'Acompaño a agencias, estudios internacionales y clientes independientes a construir marcas sólidas y productos digitales claros. Soy autodidacta, meticuloso con cada detalle y disfruto cruzar estrategia con sensibilidad editorial.',
+        'Acompaño a agencias internacionales, estudios creativos y clientes independientes a construir marcas sólidas y productos digitales claros. Combino pensamiento estratégico con precisión editorial y foco en resultados.',
       bio2:
-        'Mi trabajo abarca contenido gráfico de alto impacto para redes sociales, identidad de marca y diseño UI — combinando tipografía, composición y sistemas visuales pensados para escalar y sentirse naturales.',
-      hardTitle: 'HARD SKILLS',
-      hard1: 'Prototipado',
-      hard2: 'Composición',
+        'Mi trabajo abarca campañas publicitarias de alto rendimiento, identidad visual, motion para redes y diseño UI — uniendo tipografía, composición y sistemas escalables pensados para convertir y perdurar.',
+      hardTitle: 'CAPACIDADES CLAVE',
+      hard1: 'Dirección de Arte & Campañas',
+      hard2: 'Composición & Sistemas Visuales',
       hard3: 'Tipografía & Color',
-      hard4: 'Design Systems',
-      hard5: 'Material Design',
+      hard4: 'Design Systems & UI',
+      hard5: 'Prototipado Responsivo',
       hard6: 'Diseño Centrado en el Usuario',
       hard7: 'Metodologías Ágiles',
-      hard8: 'IA Generativa (Antigravity · Claude AI · Gemini)',
-      softTitle: 'SOFT SKILLS',
-      soft1: 'Trabajo en equipo',
-      soft2: 'Gran facilidad de comunicación',
-      soft3: 'Facilidad para relacionarse con personas',
-      soft4: 'Muy buena atención al detalle',
-      soft5: 'Adaptación ágil a los cambios',
-      soft6: 'Aprendizaje constante e independiente',
-      soft7: 'Actitud positiva',
-      softwareTitle: 'USO DE SOFTWARE',
-      softwareDesc: 'Balance de experiencia y dominio en los programas de diseño que utilizo a diario.'
+      softTitle: 'COLABORACIÓN & OFICIO',
+      soft1: 'Trabajo en equipo remoto e internacional',
+      soft2: 'Comunicación clara con stakeholders',
+      soft3: 'Liderazgo visual y criterio autónomo',
+      soft4: 'Atención obsesiva al detalle',
+      soft5: 'Adaptación ágil a cambios y deadlines',
+      soft6: 'Aprendizaje continuo e independiente',
+      soft7: 'Actitud resolutiva y proactiva',
+      softwareTitle: 'SOFTWARE & STACK',
+      softwareDesc: 'Herramientas organizadas por especialidad que utilizo a diario en producción real.',
+      stackGroups: {
+        visual: 'Core Visual & Brand',
+        web: 'Web & Interactive',
+        motion: 'Motion & 3D',
+        ai: 'AI-Accelerated Workflow'
+      }
     },
     work: {
-      title: 'MI TRABAJO',
-      intro: 'Un recorrido por las cuatro disciplinas que definen mi trabajo: redes sociales, identidad de marca, diseño UX/UI y edición de video.',
+      title: 'TRABAJOS SELECCIONADOS',
+      intro:
+        'Selección curada de proyectos comerciales y editoriales en cuatro disciplinas: campañas sociales, video & motion, branding y diseño UX/UI.',
       tabAll: 'TODOS',
       tabSocial: 'SOCIAL MEDIA',
       tabVideo: 'VIDEO & MOTION',
       tabBranding: 'BRANDING',
       tabUxui: 'UX/UI & WEB',
 
-      allSocialKicker: '01 · SOCIAL MEDIA & GRAPHICS',
-      allSocialTitle: 'Diseño para Redes Sociales',
+      allSocialKicker: '01 · SOCIAL MEDIA & CAMPAIGNS',
+      allSocialTitle: 'Social Media & Campañas',
       allSocialDesc:
-        'Creo piezas visuales de alto impacto, carruseles editoriales, campañas para la industria gaming y arte conceptual digital pensados para destacar en el feed y potenciar cada mensaje.',
-      allSocialCta: 'Explorar 52 piezas →',
+        'Piezas publicitarias de alto impacto, carruseles editoriales y sistemas visuales para agencias y marcas pensados para frenar el scroll y convertir.',
+      allSocialCtaFeatured: 'Ver 10 destacadas →',
+      allSocialCtaArchive: 'Explorar 52 piezas →',
 
       allVideoKicker: '02 · VIDEO EDITING & MOTION',
       allVideoTitle: 'Edición de Video & Motion',
       allVideoDesc:
-        'Reels, motion graphics, animaciones y piezas audiovisuales para redes y campañas digitales — reproducidos en silencio por defecto para una navegación cómoda.',
-      allVideoCta: 'Explorar 10 videos →',
+        'Reels, motion graphics y piezas audiovisuales para campañas digitales — reproducidos en silencio por defecto para una navegación cómoda.',
+      allVideoCtaFeatured: 'Ver 5 destacados →',
+      allVideoCtaArchive: 'Explorar 10 videos →',
 
       allBrandingKicker: '03 · IDENTIDAD VISUAL',
       allBrandingTitle: 'Branding & Logotipos',
       allBrandingDesc:
-        'Diseño marcas, logotipos y sistemas visuales a medida para startups, comercios e instituciones — buscando siempre sintetizar la esencia real de cada negocio en una identidad memorable.',
-      allBrandingCta: 'Explorar 13 logos →',
+        'Marcas, logotipos y sistemas visuales a medida para startups, comercios e instituciones — sintetizando la esencia de cada negocio en una identidad memorable.',
+      allBrandingCtaFeatured: 'Ver 6 destacados →',
+      allBrandingCtaArchive: 'Explorar 13 logos →',
 
       allUxuiKicker: '04 · PRODUCTO DIGITAL',
       allUxuiTitle: 'UX/UI & Diseño Web',
       allUxuiDesc:
-        'Diseño aplicaciones móviles, reportes interactivos y sitios web combinando identidad visual, tipografía, color y sistemas de componentes claros y fáciles de usar.',
-      allUxuiCta: 'Explorar 7 proyectos →',
+        'Sitios web a medida, reportes interactivos y aplicaciones móviles que combinan dirección visual, tipografía y sistemas de componentes claros.',
+      allUxuiCtaFeatured: 'Ver 4 casos →',
+      allUxuiCtaArchive: 'Explorar 7 proyectos →',
 
-      socialHeading: 'Social Media & Graphic Design',
-      socialDesc: 'Campañas visuales, spotlights de artistas, piezas para gaming y arte conceptual. Deslizá con las flechas o arrastrá con el mouse.',
+      socialHeading: 'Social Media & Campaign Graphics',
+      socialDesc:
+        'Selección destacada de campañas comerciales, spotlights y sistemas editoriales. Deslizá con las flechas o arrastrá con el mouse.',
       videoHeading: 'Video Editing & Motion Graphics',
-      videoDesc: 'Reels, animaciones y piezas audiovisuales para redes. Se reproducen en silencio por defecto — activá el audio en cualquier video cuando quieras.',
+      videoDesc:
+        'Reels, animaciones y piezas audiovisuales para redes. Se reproducen en silencio por defecto — activá el audio en cualquier video cuando quieras.',
       videoMutedLabel: 'Silenciado',
       videoSoundLabel: 'Sonido activo',
       dragHint: 'Arrastrá o usá las flechas',
       brandingHeading: 'Identidad & Logotipos',
-      brandingDesc: 'Logotipos creados para e-commerce, tecnología, gastronomía, cultura e instituciones — cada marca construida a medida.',
+      brandingDesc:
+        'Logotipos creados para startups, tecnología, gastronomía, cultura e instituciones — cada marca construida a medida.',
       uxuiHeading: 'UX/UI & Diseño Web',
-      uxuiDesc: 'Proyectos organizados por producto. Tocá cualquier pantalla para ver el detalle completo del caso y las herramientas utilizadas.',
+      uxuiDesc:
+        'Casos organizados por producto. Tocá cualquier pantalla para ver el desafío, el impacto y las herramientas utilizadas.',
 
+      viewArchiveBtn: 'Ver archivo completo (82 piezas)',
+      showFeaturedBtn: 'Ver solo selección destacada (25 piezas)',
+      archiveHintFeatured: 'Mostrando selección curada para reclutadores y clientes',
+      archiveHintFull: 'Mostrando el archivo completo (82 piezas en las 4 disciplinas)',
+      conceptBadge: 'Experimental / Concept',
+
+      challengeLabel: 'EL DESAFÍO',
+      impactLabel: 'IMPACTO & ALCANCE',
       toolsUsedLabel: 'HERRAMIENTAS UTILIZADAS',
       deliverablesLabel: 'ENTREGABLES',
-      viewDetailsHint: 'Ver proyecto ↗',
+      viewDetailsHint: 'Ver caso ↗',
       visitSiteHint: 'Visitar web ↗',
 
       ux: {
         nika: {
           title: 'NIKA STUDIO — WEB DESIGN & AI',
           role: 'Estudio Propio · Branding, Web Design & Asistente IA',
-          short: 'Sitio web de mi estudio de branding y diseño web a medida, con asistente de IA integrado para responder dudas y orientar presupuestos al instante.',
-          full: 'Nika Studio es la web oficial de mi estudio de dirección de arte, branding y desarrollo web a medida en Buenos Aires — pensada sin plantillas genéricas y con entrega ágil para Landing Pages, Sitios Institucionales y Sitios a Medida. Integra Nika AI, un asistente conversacional con inteligencia artificial que resuelve consultas sobre servicios, plazos y formatos recomendados en tiempo real antes de pedir presupuesto, junto a soporte bilingüe ES/EN y contacto directo.',
+          short:
+            'Sitio web de mi estudio de branding y diseño web a medida, con asistente de IA integrado para responder dudas y orientar presupuestos al instante.',
+          full:
+            'Nika Studio es la web oficial de mi estudio de dirección de arte, branding y desarrollo web a medida en Buenos Aires — pensada sin plantillas genéricas y con entrega ágil para Landing Pages, Sitios Institucionales y Sitios a Medida.',
           deliverables: ['Web Design & Development', 'Asistente IA (Nika AI)', 'Branding & Art Direction', 'Responsive ES / EN']
         },
         report: {
           title: 'STATE OF VIDEO GAME FREELANCING 2025',
           role: 'Devoted Fusion · Web Report & Visual Design',
-          short: 'Reporte web interactivo sobre tendencias globales, presupuestos y contratación en la industria de videojuegos.',
-          full: 'The Devoted Fusion State of Video Game Freelancing Report 2025 ofrece una mirada detallada sobre cómo colaboran estudios y artistas independientes en todo el mundo. Creado junto al equipo de Marketing y el ex CCO Jason Harris, presentando tendencias emergentes, benchmarks de contratación e historias reales de productores y artistas.',
+          short:
+            'Reporte web interactivo sobre tendencias globales, presupuestos y contratación en la industria de videojuegos.',
+          full:
+            'The Devoted Fusion State of Video Game Freelancing Report 2025 ofrece una mirada detallada sobre cómo colaboran estudios y artistas independientes en todo el mundo, creado junto al equipo de Marketing y el ex CCO Jason Harris.',
           deliverables: ['Web Report UI', 'Data Storytelling', 'Visual Design', 'Interactive Layout']
-        },
-        nike: {
-          title: 'NIKE × DIGIMON — PROTOTIPO WEB',
-          role: 'Prototipo Interactivo · Desktop & Mobile (Light / Dark)',
-          short: 'Prototipo responsivo de lanzamiento de edición limitada ("Digivolve Your Game") diseñado en Light Mode y Dark Mode.',
-          full: 'Prototipo web y mobile diseñado en Figma para un lanzamiento conceptual de zapatillas de básquet edición limitada Nike × Digimon (Agumon / Gabumon Edition). Combina dirección de arte de producto, jerarquía tipográfica editorial, navegación fluida y sistema adaptable completo entre Light Mode y Dark Mode.',
-          deliverables: ['Prototipo Desktop & Mobile', 'Light & Dark Mode', 'Design System', 'Dirección de Arte']
         },
         silverswap: {
           title: 'SILVERSWAP',
           role: 'Web3 DeFi 2.0 · Rebrand & Web Design (con Fracas Digital)',
-          short: 'Rebranding de identidad y diseño integral del sitio web para protocolo DeFi 2.0 sobre la red Fantom.',
-          full: 'SilverSwap es un protocolo cripto que captura la esencia de DeFi 2.0 en la red Fantom. Desarrollado junto a Fracas Digital (agencia Web3 de Inglaterra), realizamos el rebranding del logotipo y rediseñamos la web integrando componentes UI claros que facilitan entender el protocolo y operar inversiones.',
+          short:
+            'Rebranding de identidad y diseño integral del sitio web para protocolo DeFi 2.0 sobre la red Fantom.',
+          full:
+            'SilverSwap es un protocolo cripto que captura la esencia de DeFi 2.0 en la red Fantom. Desarrollado junto a Fracas Digital (agencia Web3 del Reino Unido), realizamos el rebranding del logotipo y rediseñamos la web con componentes UI claros.',
           deliverables: ['Rebranding', 'Web Design', 'UI Components', 'Color & Typography System']
         },
         dando: {
           title: 'DANDO APP',
           role: 'Mobile App UX/UI · Ticketing & Social (con Raya Agency)',
-          short: 'App para compra y reventa de entradas de conciertos con comunidad social integrada.',
-          full: 'Dando es una aplicación dedicada a la venta y reventa segura de entradas para recitales y eventos musicales, creada junto a la agencia de innovación Raya Agency. Permite además conectar con otros asistentes como red social y compartir fotos y videos de cada concierto con una estética moderna, limpia e iconografía lineal.',
+          short: 'App para compra y reventa segura de entradas de conciertos con comunidad social integrada.',
+          full:
+            'Dando es una aplicación dedicada a la venta y reventa segura de entradas para recitales y eventos musicales, creada junto a Raya Agency, combinando ticketing con comunidad social e iconografía lineal.',
           deliverables: ['Mobile App UI', 'Social & Ticketing Flows', 'Thin-Line Iconography', 'Interactive Prototype']
         },
         guaurderia: {
           title: 'GUAURDERÍA',
           role: 'Mobile App UX/UI · Coderhouse 2023',
           short: 'App para descubrir, evaluar y reservar hoteles y guarderías de confianza para mascotas.',
-          full: 'Guaurdería nació en el curso de UX/UI de Coderhouse (2023) para ayudar a dueños de mascotas a encontrar hoteles o guarderías cuando viajan por trabajo o vacaciones. Permite explorar alojamientos confiables, reservar fechas, dejar reseñas y guardar lugares favoritos.',
+          full:
+            'Guaurdería nació en el curso de UX/UI de Coderhouse (2023) para ayudar a dueños de mascotas a encontrar hoteles o guarderías confiables, reservar fechas, leer reseñas verificadas y guardar favoritos.',
           deliverables: ['UX Research', 'Booking Flow', 'Mobile UI Design', 'Prototipado']
         },
         mibondi: {
           title: 'MIBONDI APP',
           role: 'Mobile App UX/UI · Coderhouse 2022',
           short: 'Aplicación de movilidad urbana para consultar paradas cercanas, recorridos y horarios de colectivos.',
-          full: 'miBondi fue diseñada en el curso de UX/UI Design de Coderhouse (2022) para resolver la incertidumbre en el transporte público: muestra dónde tomar cada colectivo, cuándo llega y cuáles son las paradas más cercanas, evitando confusiones y optimizando los traslados diarios.',
+          full:
+            'miBondi fue diseñada en el curso de UX/UI Design de Coderhouse (2022) para resolver la incertidumbre en el transporte público mostrando paradas cercanas, recorridos y tiempos estimados en tiempo real.',
           deliverables: ['UX/UI Case Study', 'Transit Map UI', 'User Flows', 'Interactive Prototype']
+        },
+        nike: {
+          title: 'NIKE × DIGIMON — PROTOTIPO WEB',
+          role: 'Experimental / Concept · Desktop & Mobile (Light / Dark)',
+          short:
+            'Prototipo conceptual de lanzamiento edición limitada ("Digivolve Your Game") diseñado en Light Mode y Dark Mode.',
+          full:
+            'Prototipo web y mobile diseñado en Figma para un lanzamiento conceptual de zapatillas de básquet edición limitada Nike × Digimon (Agumon / Gabumon Edition), combinando dirección de arte de producto y sistema adaptable Light/Dark.',
+          deliverables: ['Desktop & Mobile Prototype', 'Light & Dark Mode', 'Design System', 'Art Direction']
         }
       }
     },
@@ -228,104 +265,130 @@ window.TRANSLATIONS = {
   },
 
   en: {
-    pageTitle: 'Nicolás Niebas Petruzzelli — Creative Lead · Visual Designer · Branding',
+    pageTitle: 'Nicolás Niebas Petruzzelli — Senior Visual & Graphic Designer · Branding · UI',
     nav: {
-      about: 'ABOUT ME',
-      work: 'MY WORK',
-      experience: 'EXPERIENCE'
+      about: 'ABOUT',
+      work: 'SELECTED WORK',
+      experience: 'EXPERIENCE',
+      resume: 'RESUME'
     },
     stepper: {
       home: 'HOME',
-      about: 'ABOUT ME',
-      work: 'MY WORK',
+      about: 'ABOUT',
+      work: 'SELECTED WORK',
       experience: 'EXPERIENCE'
     },
     hero: {
-      disciplinesLabel: 'DISCIPLINES',
-      roles: 'CREATIVE LEAD — VISUAL DESIGNER — BRANDING',
+      disciplinesLabel: 'ROLE & FOCUS',
+      roles: 'SENIOR VISUAL & GRAPHIC DESIGNER · BRANDING · UI',
+      valueProp:
+        '11+ years helping international agencies, startups, and brands scale through high-converting ad campaigns, cohesive brand systems, and clean digital products.',
       nameLabel: 'NAME',
-      scroll: 'SCROLL'
+      scroll: 'EXPLORE',
+      downloadCv: 'Download Resume (PDF)'
     },
     about: {
-      title: 'ABOUT ME',
+      title: 'ABOUT',
       statement:
-        'I’m Nicolás Niebas, a Creative Lead, Sr. Visual Designer, and UI Designer based in Belgrano, Buenos Aires.',
-      statYears: 'Years in design',
-      statProjects: 'Projects delivered',
-      statLocation: 'Belgrano · Worldwide',
-      aiHeading: 'GENERATIVE AI & WORKFLOW',
+        'I’m Nicolás Niebas, a Senior Visual & Graphic Designer specializing in Brand Systems, Campaign Design, and UI — based in Buenos Aires and working globally.',
+      statYears: 'Years of experience',
+      statProjects: 'Shipped projects',
+      statLocation: 'Buenos Aires · Global',
+      aiHeading: 'AI-ACCELERATED WORKFLOW',
       aiCopy:
-        'I weave Generative AI tools into my creative direction, visual exploration, and digital prototyping workflows to sharpen iteration speed and craft.',
+        'I integrate Generative AI across concept exploration, visual art direction, and rapid digital prototyping to speed up iteration without sacrificing craft.',
       aiTag4: 'Generative AI',
       bio1:
-        'I partner with agencies, international studios, and independent clients to shape distinctive brands and intuitive digital products. Self-taught and detail-obsessed, I bridge strategic thinking with strong editorial taste.',
+        'I partner with international agencies, creative studios, and fast-moving startups to build distinctive brands and conversion-ready digital experiences. Detail-driven and strategic, I bridge sharp editorial taste with commercial clarity.',
       bio2:
-        'My focus spans high-impact social media visuals, brand identity, and UI design — uniting typography, composition, and scalable visual systems that feel effortless to use.',
-      hardTitle: 'HARD SKILLS',
-      hard1: 'Prototyping',
-      hard2: 'Composition',
-      hard3: 'Typography & Color',
-      hard4: 'Design Systems',
-      hard5: 'Material Design',
-      hard6: 'User Centered Design',
-      hard7: 'Agile Methodologies',
-      hard8: 'Generative AI (Antigravity · Claude AI · Gemini)',
-      softTitle: 'SOFT SKILLS',
-      soft1: 'Teamwork',
-      soft2: 'Clear & effortless communication',
-      soft3: 'Strong interpersonal rapport',
-      soft4: 'Sharp attention to detail',
-      soft5: 'Adaptability to change',
-      soft6: 'Continuous & independent learning',
-      soft7: 'Positive attitude',
-      softwareTitle: 'SOFTWARE USAGE',
-      softwareDesc: 'Experience balance across the core design tools I use every day.'
+        'My work spans performance-driven social campaigns, visual identities, short-form motion, and UI design — uniting typography, hierarchy, and scalable design systems built to perform across channels.',
+      hardTitle: 'CORE CAPABILITIES',
+      hard1: 'Art Direction & Campaign Design',
+      hard2: 'Layout Systems & Visual Hierarchy',
+      hard3: 'Typography & Color Systems',
+      hard4: 'Design Systems & UI Design',
+      hard5: 'Responsive Prototyping',
+      hard6: 'User-Centered Design',
+      hard7: 'Agile Cross-Functional Delivery',
+      softTitle: 'COLLABORATION & CRAFT',
+      soft1: 'Remote & international team collaboration',
+      soft2: 'Clear stakeholder communication',
+      soft3: 'Autonomous visual ownership',
+      soft4: 'Obsessive attention to craft & detail',
+      soft5: 'Agile execution under tight timelines',
+      soft6: 'Continuous self-directed learning',
+      soft7: 'Solution-oriented mindset',
+      softwareTitle: 'SOFTWARE & STACK',
+      softwareDesc: 'Core production tools grouped by discipline — no arbitrary percentage bars.',
+      stackGroups: {
+        visual: 'Core Visual & Brand',
+        web: 'Web & Interactive',
+        motion: 'Motion & 3D',
+        ai: 'AI-Accelerated Workflow'
+      }
     },
     work: {
-      title: 'MY WORK',
-      intro: 'An overview across the four core pillars of my work: social media visuals, video editing, brand identity, and UX/UI design.',
-      tabAll: 'ALL',
-      tabSocial: 'SOCIAL MEDIA',
+      title: 'SELECTED WORK',
+      intro:
+        'A curated selection of commercial and editorial work across four core disciplines: campaign graphics, video & motion, brand identity, and UX/UI.',
+      tabAll: 'OVERVIEW',
+      tabSocial: 'SOCIAL & CAMPAIGNS',
       tabVideo: 'VIDEO & MOTION',
       tabBranding: 'BRANDING',
       tabUxui: 'UX/UI & WEB',
 
-      allSocialKicker: '01 · SOCIAL MEDIA & GRAPHICS',
-      allSocialTitle: 'Social Media Design',
+      allSocialKicker: '01 · SOCIAL MEDIA & CAMPAIGNS',
+      allSocialTitle: 'Social & Campaign Graphics',
       allSocialDesc:
-        'High-impact visual campaigns, editorial carousels, gaming spotlights, and digital concept art crafted to stop the scroll and elevate every brand message.',
-      allSocialCta: 'Explore 52 pieces →',
+        'High-converting ad creatives, editorial carousels, and visual campaign systems built for agencies and international brands to stop the scroll.',
+      allSocialCtaFeatured: 'View 10 featured →',
+      allSocialCtaArchive: 'Explore all 52 pieces →',
 
       allVideoKicker: '02 · VIDEO EDITING & MOTION',
       allVideoTitle: 'Video Editing & Motion',
       allVideoDesc:
-        'Reels, motion graphics, animations, and social video edits crafted for digital campaigns — muted by default for a smooth, non-intrusive browse.',
-      allVideoCta: 'Explore 10 videos →',
+        'Short-form reels, motion graphics, and product promos crafted for digital campaigns — muted by default for a smooth, non-intrusive browse.',
+      allVideoCtaFeatured: 'View 5 featured →',
+      allVideoCtaArchive: 'Explore all 10 videos →',
 
-      allBrandingKicker: '03 · VISUAL IDENTITY',
+      allBrandingKicker: '03 · BRAND IDENTITY',
       allBrandingTitle: 'Branding & Logotypes',
       allBrandingDesc:
-        'Custom logos and cohesive brand identities built for startups, commerce, and institutions — distilling each business’s essence into a memorable visual mark.',
-      allBrandingCta: 'Explore 13 logos →',
+        'Custom marks and cohesive visual identities for startups, commerce, and institutions — distilling each business into a sharp, memorable signature.',
+      allBrandingCtaFeatured: 'View 6 featured →',
+      allBrandingCtaArchive: 'Explore all 13 logos →',
 
       allUxuiKicker: '04 · DIGITAL PRODUCT',
       allUxuiTitle: 'UX/UI & Web Design',
       allUxuiDesc:
-        'Mobile apps, interactive reports, and websites blending visual identity, typography, color, and intuitive component systems built for real users.',
-      allUxuiCta: 'Explore 7 projects →',
+        'Custom websites, interactive web reports, and mobile products uniting brand direction, editorial typography, and clear component systems.',
+      allUxuiCtaFeatured: 'View 4 featured cases →',
+      allUxuiCtaArchive: 'Explore all 7 projects →',
 
-      socialHeading: 'Social Media & Graphic Design',
-      socialDesc: 'Visual campaigns, gaming spotlights, editorial carousels, and digital concept art. Use the arrows or drag horizontally to browse.',
+      socialHeading: 'Social Media & Campaign Graphics',
+      socialDesc:
+        'Curated selection of commercial campaigns, spotlights, and editorial systems. Use the arrows or drag horizontally to browse.',
       videoHeading: 'Video Editing & Motion Graphics',
-      videoDesc: 'Reels, animations, and social video pieces. Muted by default so nothing is intrusive — toggle sound on any video whenever you like.',
+      videoDesc:
+        'Reels, animations, and social video pieces. Muted by default so nothing is intrusive — toggle sound on any video whenever you like.',
       videoMutedLabel: 'Muted',
       videoSoundLabel: 'Sound on',
       dragHint: 'Drag or use arrows',
-      brandingHeading: 'Identity & Logotypes',
-      brandingDesc: 'Custom logotypes created for e-commerce, tech, hospitality, culture, and civic institutions.',
+      brandingHeading: 'Brand Identity & Logotypes',
+      brandingDesc:
+        'Custom logotypes crafted for startups, tech, hospitality, culture, and civic institutions.',
       uxuiHeading: 'UX/UI & Web Design',
-      uxuiDesc: 'Organized by project. Click any screen to open the full case breakdown and tools used.',
+      uxuiDesc:
+        'Organized by product case. Click any screen to inspect the challenge, scope, outcome, and tools used.',
 
+      viewArchiveBtn: 'View Full Archive (82 pieces)',
+      showFeaturedBtn: 'Show Featured Selection (25 pieces)',
+      archiveHintFeatured: 'Showing curated highlights for hiring teams & clients',
+      archiveHintFull: 'Showing the complete archive (82 pieces across all 4 disciplines)',
+      conceptBadge: 'Experimental / Concept',
+
+      challengeLabel: 'THE CHALLENGE',
+      impactLabel: 'OUTCOME & SCOPE',
       toolsUsedLabel: 'TOOLS USED',
       deliverablesLabel: 'DELIVERABLES',
       viewDetailsHint: 'View case ↗',
@@ -335,104 +398,114 @@ window.TRANSLATIONS = {
         nika: {
           title: 'NIKA STUDIO — WEB DESIGN & AI',
           role: 'Own Studio · Branding, Web Design & AI Assistant',
-          short: 'Official website for my custom branding & web design studio, featuring a built-in AI assistant that answers service and quote questions instantly.',
-          full: 'Nika Studio is the web home of my Buenos Aires-based art direction, branding, and custom web design studio — built without generic templates for agile delivery across Landing Pages, Institutional Sites, and Custom Web builds. It integrates Nika AI, a conversational AI assistant that helps prospective clients clarify services, turnaround times, and ideal formats in real time before requesting a quote, alongside ES/EN switching and direct contact flows.',
+          short:
+            'Official website for my custom branding & web design studio, featuring an embedded AI assistant that clarifies scope and quotes instantly.',
+          full:
+            'Nika Studio is the digital home of my Buenos Aires-based art direction, branding, and custom web design studio — crafted without generic templates for fast-turnaround Landing Pages, Institutional Sites, and Custom Web builds.',
           deliverables: ['Web Design & Development', 'AI Assistant (Nika AI)', 'Branding & Art Direction', 'Responsive ES / EN']
         },
         report: {
           title: 'STATE OF VIDEO GAME FREELANCING 2025',
           role: 'Devoted Fusion · Web Report & Visual Design',
-          short: 'Global interactive web report exploring game art trends, hiring benchmarks, and studio collaboration.',
-          full: 'The Devoted Fusion State of Video Game Freelancing Report 2025 provides an in-depth look at how studios and independent artists collaborate worldwide. Created alongside the Marketing team and former CCO Jason Harris, spotlighting emerging freelance trends, budget benchmarks, and real producer stories.',
+          short:
+            'Global interactive web report translating game art hiring trends, rates, and studio benchmarks into an executive digital experience.',
+          full:
+            'The Devoted Fusion State of Video Game Freelancing Report 2025 explores how global game studios and independent artists collaborate. Designed alongside Marketing and former CCO Jason Harris.',
           deliverables: ['Web Report UI', 'Data Storytelling', 'Visual Design', 'Interactive Layout']
-        },
-        nike: {
-          title: 'NIKE × DIGIMON — WEB PROTOTYPE',
-          role: 'Interactive Prototype · Desktop & Mobile (Light / Dark)',
-          short: 'Responsive limited-edition drop prototype ("Digivolve Your Game") crafted across Light and Dark modes.',
-          full: 'A responsive Desktop & Mobile interactive prototype designed in Figma for a conceptual limited-edition Nike × Digimon basketball drop (Agumon / Gabumon Edition). Combines bold product art direction, crisp editorial typography, smooth navigation, and complete Light & Dark theme adaptation.',
-          deliverables: ['Desktop & Mobile Prototype', 'Light & Dark Mode', 'Design System', 'Art Direction']
         },
         silverswap: {
           title: 'SILVERSWAP',
           role: 'Web3 DeFi 2.0 · Rebrand & Web Design (with Fracas Digital)',
-          short: 'Full logo rebrand and website redesign for a DeFi 2.0 crypto protocol on the Fantom network.',
-          full: 'SilverSwap captures the essence of DeFi 2.0 on the Fantom network. Built side by side with Fracas Digital (a UK-based Web3 agency), we delivered a refreshed logo identity and a refined web interface with tailored UI components that help users understand and manage their investments effortlessly.',
+          short: 'Full logo rebrand and website redesign for a DeFi 2.0 protocol built on the Fantom network.',
+          full:
+            'Built side by side with UK-based Web3 agency Fracas Digital, SilverSwap paired a modernized visual identity with a clear, component-driven web interface for DeFi 2.0 investors.',
           deliverables: ['Rebranding', 'Web Design', 'UI Components', 'Color & Typography System']
         },
         dando: {
           title: 'DANDO APP',
           role: 'Mobile App UX/UI · Ticketing & Social (with Raya Agency)',
-          short: 'Concert ticketing & resale mobile app combined with a social community for live music fans.',
-          full: 'Created alongside Raya Agency, Dando is a mobile platform for buying and safely reselling concert and musical event tickets. Users can also connect like a social network and share photos and videos from their live show experiences through a clean, modern UI with thin-line iconography.',
+          short: 'Concert ticketing & verified resale mobile app paired with a social community for live music fans.',
+          full:
+            'Created alongside Raya Agency, Dando unites safe concert ticket buying/resale with social live-show sharing inside a clean mobile UI powered by custom thin-line iconography.',
           deliverables: ['Mobile App UI', 'Social & Ticketing Flows', 'Thin-Line Iconography', 'Interactive Prototype']
         },
         guaurderia: {
           title: 'GUAURDERÍA',
           role: 'Mobile App UX/UI · Coderhouse 2023',
-          short: 'Mobile app helping pet owners find, review, and book trusted pet hotels and daycares.',
-          full: 'Created for the Coderhouse UX/UI course (2023), Guaurdería helps pet owners discover reliable pet hotels and daycares when traveling for work or vacation. Users can browse verified stays, book dates, leave reviews, and save favorites.',
+          short: 'Mobile app helping pet owners discover, review, and book verified pet hotels and daycares.',
+          full:
+            'Created for the Coderhouse UX/UI track (2023), Guaurdería streamlines how pet owners find trusted stays, compare verified reviews, book dates, and save favorites.',
           deliverables: ['UX Research', 'Booking Flow', 'Mobile UI Design', 'Prototyping']
         },
         mibondi: {
           title: 'MIBONDI APP',
           role: 'Mobile App UX/UI · Coderhouse 2022',
-          short: 'Urban transit app showing live bus routes, arrival estimates, and nearby stops.',
-          full: 'Designed for the Coderhouse UX/UI Design course (2022), miBondi helps commuters check which bus to take, when it arrives, and where the closest stops are — eliminating guesswork and optimizing daily travel time.',
+          short: 'Urban transit app delivering live bus routes, arrival ETAs, and nearby stop clarity.',
+          full:
+            'Designed for the Coderhouse UX/UI Design track (2022), miBondi removes guesswork from daily bus commutes with clear live arrivals, stop proximity, and streamlined route flows.',
           deliverables: ['UX/UI Case Study', 'Transit Map UI', 'User Flows', 'Interactive Prototype']
+        },
+        nike: {
+          title: 'NIKE × DIGIMON — WEB PROTOTYPE',
+          role: 'Experimental / Concept · Desktop & Mobile (Light / Dark)',
+          short:
+            'Self-initiated limited-edition sneaker drop prototype ("Digivolve Your Game") crafted across Light and Dark modes.',
+          full:
+            'A responsive Desktop & Mobile Figma prototype exploring a conceptual Nike × Digimon basketball release (Agumon / Gabumon Edition) with bold editorial art direction and complete Light & Dark theme parity.',
+          deliverables: ['Desktop & Mobile Prototype', 'Light & Dark Mode', 'Design System', 'Art Direction']
         }
       }
     },
     experience: {
       title: 'EXPERIENCE',
-      coursesLabel: 'COURSES & EDUCATION',
+      coursesLabel: 'EDUCATION & CERTIFICATIONS',
       e0: {
         period: 'Dec 2024 — Present',
         role: 'Senior Visual Designer',
-        b1: 'Graphic design content for social media and leading projects alongside team members.',
-        b2: 'UI design for the company website and platform, collaborating closely with the UX/UI Team and Project Manager.',
-        b3: 'Google Slides presentations for projects, internal documentation, and IPs.'
+        b1: 'Graphic design & campaign direction for social media while leading visual initiatives alongside cross-functional teams.',
+        b2: 'UI design for the company website and platform in close partnership with UX/UI and Project Management.',
+        b3: 'Executive Google Slides decks for client pitches, internal documentation, and IP showcases.'
       },
       e1: {
         period: 'Jan 2015 — Present',
         role: 'Sr. Freelance Graphic & UI Designer',
         company: 'Independent',
-        b1: 'Designed logos, brochures, branding, and marketing materials for a wide variety of clients.',
-        b2: 'UI design creating responsive web and app prototypes, multi-state components, and animations.',
-        b3: 'End-to-end product management: research, development, and optimization.'
+        b1: 'Designed brand identities, editorial collateral, brochures, and performance marketing assets for international and LATAM clients.',
+        b2: 'UI design delivering responsive web and mobile prototypes, multi-state component libraries, and micro-interactions.',
+        b3: 'End-to-end visual delivery from discovery and art direction to developer handoff.'
       },
       e2: {
         period: 'Feb 2024 — Jun 2024',
         role: 'UI Designer',
-        b1: 'Web and WebApp UI design and Design System for a crypto vault project.',
-        b2: 'Creation of reusable components, color palettes, and typography aligned with brand guidelines.',
-        b3: 'Graphic design content for social media.'
+        b1: 'Web and WebApp UI design plus complete Design System for a crypto vault product.',
+        b2: 'Built reusable UI components, color architecture, and typography aligned to brand guidelines.',
+        b3: 'Social media visual campaigns supporting product launches.'
       },
       e3: {
         period: 'Feb 2022 — Aug 2022',
-        role: 'Semi Sr. Graphic Designer',
-        b1: 'Social media graphic design (primarily Twitter/X) focused on cryptocurrency & Web3.',
-        b2: 'Short-form video editing for YouTube and LinkedIn.'
+        role: 'Mid-Level Graphic Designer',
+        b1: 'Social media graphic design (primarily X/Twitter) tailored to cryptocurrency and Web3 audiences.',
+        b2: 'Short-form video editing for YouTube and LinkedIn campaigns.'
       },
       e4: {
         period: 'Sep 2020 — Feb 2022',
-        role: 'Semi Sr. Graphic Designer',
-        b1: 'Social media graphic content, client presentation design, and short video editing for social reels.',
-        b2: 'Print graphics including flyers, event posters, packaging, and more.'
+        role: 'Mid-Level Graphic Designer',
+        b1: 'Social media visual campaigns, client pitch decks, and short-form social reel editing.',
+        b2: 'Print collateral including flyers, event posters, packaging, and promotional assets.'
       },
       e5: {
         period: 'Aug 2018 — Sep 2021',
         role: 'Graphic Designer',
         company: 'Plottier City Hall',
-        b1: 'Branding for internal municipal departments and city-wide campaigns.',
-        b2: 'Institutional print and digital graphics: events, brochures, certificates, flyers, and social media.'
+        b1: 'Brand identity systems for municipal departments and city-wide public campaigns.',
+        b2: 'Print and digital institutional collateral: events, brochures, certificates, flyers, and social media.'
       },
       e6: {
         period: 'Mar 2015 — Dec 2015',
-        role: 'Teaching Assistant in Editorial Design',
+        role: 'Teaching Assistant — Editorial Design',
         company: 'Editorial Design Chair',
-        b1: 'Assisted students with editorial projects, grid layout systems, and typographic styles.',
-        b2: 'Final exam review and evaluation alongside the head professor.'
+        b1: 'Mentored students on editorial layouts, grid systems, and typographic hierarchy.',
+        b2: 'Evaluated final editorial examinations alongside the lead professor.'
       },
       c0: 'WordPress — Coderhouse',
       c1: 'Prototyping — Coderhouse',
@@ -441,7 +514,7 @@ window.TRANSLATIONS = {
     },
     footer: {
       kicker: 'DIRECT CONTACT',
-      headline: 'Let’s talk about your next project.',
+      headline: 'Let’s talk about your next role or project.',
       copyBtn: 'Copy email address',
       backTop: '↑ Top'
     },
