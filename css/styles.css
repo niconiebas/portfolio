@@ -194,22 +194,22 @@ img {
 }
 
 .nav-link--resume {
-  background-color: #ff54a8;
-  border: 1px solid #ff73b8;
+  background-color: #34d399;
+  border: 1px solid #5ee2b2;
   color: var(--ink);
   font-weight: 700;
   padding: 7px 14px;
-  box-shadow: 0 0 18px rgba(255, 84, 168, 0.34);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.32);
   transition: background-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
 }
 
 .nav-link--resume:hover,
 .nav-link--resume:focus-visible {
-  background-color: #ff6cb5;
-  border-color: #ff8bc4;
+  background-color: #4ae3ac;
+  border-color: #79edc4;
   color: var(--ink);
   transform: translateY(-1px);
-  box-shadow: 0 4px 22px rgba(255, 84, 168, 0.5);
+  box-shadow: 0 4px 22px rgba(52, 211, 153, 0.48);
 }
 
 .nav-right {
@@ -344,11 +344,11 @@ img {
   padding: 11px 16px;
   border-bottom: none;
   border-radius: 9999px;
-  background-color: #ff54a8;
+  background-color: #34d399;
   color: var(--ink);
   font-weight: 700;
   text-align: center;
-  box-shadow: 0 0 18px rgba(255, 84, 168, 0.32);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.3);
 }
 
 .mobile-drawer-footer {
