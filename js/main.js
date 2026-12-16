@@ -237,11 +237,11 @@
   });
 
   // =========================================================================
-  // 6. 01 · BRAND IDENTITY & SYSTEMS (Top 6 Curated Logos)
+  // 6. 01 · BRAND IDENTITY & SYSTEMS (All 13 Branding Logos)
   // =========================================================================
   const brandingGrid = document.getElementById('branding-grid');
   const brandingCountBadge = document.getElementById('branding-count-badge');
-  const featuredLogos = getFeaturedList((window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.brandingLogos) || []);
+  const featuredLogos = (window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.brandingLogos) || [];
 
   function checkLightLogoSource(imgEl) {
     if (window.location.protocol === 'file:') return;
