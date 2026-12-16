@@ -1,11 +1,11 @@
 /* ==========================================================================
-   BILINGUAL DICTIONARY — ESPAÑOL (ES) / ENGLISH (EN)
+   BILINGUAL DICTIONARY (ESPAÑOL / ENGLISH)
    Polished for international (US / LATAM) Senior Visual & Graphic Designer roles
    ========================================================================== */
 
 window.TRANSLATIONS = {
   es: {
-    pageTitle: 'Nicolás Niebas Petruzzelli — Senior Visual & Graphic Designer · Branding · UI',
+    pageTitle: 'Nicolás Niebas Petruzzelli · Senior Visual & Graphic Designer · Branding · UI',
     nav: {
       about: 'SOBRE MÍ',
       work: 'TRABAJOS',
@@ -41,7 +41,7 @@ window.TRANSLATIONS = {
       bio1:
         'Acompaño a agencias internacionales, estudios creativos y clientes independientes a construir marcas sólidas y productos digitales claros. Combino pensamiento estratégico con precisión editorial y foco en resultados.',
       bio2:
-        'Mi trabajo abarca campañas publicitarias de alto rendimiento, identidad visual, motion para redes y diseño UI — uniendo tipografía, composición y sistemas escalables pensados para convertir y perdurar.',
+        'Mi trabajo abarca campañas publicitarias de alto rendimiento, identidad visual, motion para redes y diseño UI, uniendo tipografía, composición y sistemas escalables pensados para convertir y perdurar.',
       hardTitle: 'CAPACIDADES CLAVE',
       hard1: 'Dirección de Arte & Campañas',
       hard2: 'Composición & Sistemas Visuales',
@@ -80,21 +80,21 @@ window.TRANSLATIONS = {
       allSocialKicker: '01 · SOCIAL MEDIA & CAMPAIGNS',
       allSocialTitle: 'Social Media & Campañas',
       allSocialDesc:
-        'Piezas publicitarias de alto impacto, carruseles editoriales y sistemas visuales para agencias y marcas pensados para frenar el scroll y convertir.',
+        'Piezas realizadas en Figma en combinación con Photoshop para lograr diseños de alta calidad, con un estilo visual cinematográfico y premium que respeta tanto la identidad de cada marca como la temática de cada posteo.',
       allSocialCtaFeatured: 'Ver 10 destacadas →',
       allSocialCtaArchive: 'Explorar 52 piezas →',
 
       allVideoKicker: '02 · VIDEO EDITING & MOTION',
       allVideoTitle: 'Edición de Video & Motion',
       allVideoDesc:
-        'Reels, motion graphics y piezas audiovisuales para campañas digitales — reproducidos en silencio por defecto para una navegación cómoda.',
+        'Reels, motion graphics y piezas audiovisuales para campañas digitales, reproducidos en silencio por defecto para una navegación cómoda.',
       allVideoCtaFeatured: 'Ver 5 destacados →',
       allVideoCtaArchive: 'Explorar 10 videos →',
 
       allBrandingKicker: '03 · IDENTIDAD VISUAL',
       allBrandingTitle: 'Branding & Logotipos',
       allBrandingDesc:
-        'Marcas, logotipos y sistemas visuales a medida para startups, comercios e instituciones — sintetizando la esencia de cada negocio en una identidad memorable.',
+        'Marcas, logotipos y sistemas visuales a medida para startups, comercios e instituciones, sintetizando la esencia de cada negocio en una identidad memorable.',
       allBrandingCtaFeatured: 'Ver 6 destacados →',
       allBrandingCtaArchive: 'Explorar 13 logos →',
 
@@ -107,16 +107,16 @@ window.TRANSLATIONS = {
 
       socialHeading: 'Social Media & Campaign Graphics',
       socialDesc:
-        'Selección destacada de campañas comerciales, spotlights y sistemas editoriales. Deslizá con las flechas o arrastrá con el mouse.',
+        'Trabajos realizados en Figma en combinación con Photoshop para generar diseños de alta calidad, combinando un estilo visual cinematográfico y premium que respeta tanto el lenguaje de cada marca como la temática específica de cada posteo. Deslizá con las flechas o arrastrá con el mouse.',
       videoHeading: 'Video Editing & Motion Graphics',
       videoDesc:
-        'Reels, animaciones y piezas audiovisuales para redes. Se reproducen en silencio por defecto — activá el audio en cualquier video cuando quieras.',
+        'Reels, animaciones y piezas audiovisuales para redes. Se reproducen en silencio por defecto, y podés activar el audio en cualquier video cuando quieras.',
       videoMutedLabel: 'Silenciado',
       videoSoundLabel: 'Sonido activo',
       dragHint: 'Arrastrá o usá las flechas',
       brandingHeading: 'Identidad & Logotipos',
       brandingDesc:
-        'Logotipos creados para startups, tecnología, gastronomía, cultura e instituciones — cada marca construida a medida.',
+        'Logotipos creados para startups, tecnología, gastronomía, cultura e instituciones, con cada marca construida a medida.',
       uxuiHeading: 'UX/UI & Diseño Web',
       uxuiDesc:
         'Casos organizados por producto. Tocá cualquier pantalla para ver el desafío, el impacto y las herramientas utilizadas.',
@@ -136,12 +136,12 @@ window.TRANSLATIONS = {
 
       ux: {
         nika: {
-          title: 'NIKA STUDIO — WEB DESIGN & AI',
+          title: 'NIKA STUDIO · WEB DESIGN & AI',
           role: 'Estudio Propio · Branding, Web Design & Asistente IA',
           short:
             'Sitio web de mi estudio de branding y diseño web a medida, con asistente de IA integrado para responder dudas y orientar presupuestos al instante.',
           full:
-            'Nika Studio es la web oficial de mi estudio de dirección de arte, branding y desarrollo web a medida en Buenos Aires — pensada sin plantillas genéricas y con entrega ágil para Landing Pages, Sitios Institucionales y Sitios a Medida.',
+            'Nika Studio es la web oficial de mi estudio de dirección de arte, branding y desarrollo web a medida en Buenos Aires, pensada sin plantillas genéricas y con entrega ágil para Landing Pages, Sitios Institucionales y Sitios a Medida.',
           deliverables: ['Web Design & Development', 'Asistente IA (Nika AI)', 'Branding & Art Direction', 'Responsive ES / EN']
         },
         report: {
@@ -187,7 +187,7 @@ window.TRANSLATIONS = {
           deliverables: ['UX/UI Case Study', 'Transit Map UI', 'User Flows', 'Interactive Prototype']
         },
         nike: {
-          title: 'NIKE × DIGIMON — PROTOTIPO WEB',
+          title: 'NIKE × DIGIMON · PROTOTIPO WEB',
           role: 'Experimental / Concept · Desktop & Mobile (Light / Dark)',
           short:
             'Prototipo conceptual de lanzamiento edición limitada ("Digivolve Your Game") diseñado en Light Mode y Dark Mode.',
@@ -201,57 +201,57 @@ window.TRANSLATIONS = {
       title: 'EXPERIENCIA',
       coursesLabel: 'FORMACIÓN & CURSOS',
       e0: {
-        period: 'Dic 2024 — Actualidad',
+        period: 'Dic 2024 / Actualidad',
         role: 'Senior Visual Designer',
         b1: 'Diseño gráfico para redes sociales y liderazgo de proyectos junto al equipo.',
         b2: 'Diseño UI para el sitio web y la plataforma de la compañía, colaborando con el equipo UX/UI y Project Manager.',
         b3: 'Presentaciones en Google Slides para proyectos, documentación interna e IPs.'
       },
       e1: {
-        period: 'Ene 2015 — Actualidad',
+        period: 'Ene 2015 / Actualidad',
         role: 'Sr. Freelance Graphic & UI Designer',
         company: 'Independiente',
         b1: 'Diseño de logotipos, piezas editoriales, brochures y materiales de marketing para diversos clientes.',
         b2: 'Diseño UI creando prototipos responsivos para web y apps, componentes con múltiples estados y animaciones.',
-        b3: 'Gestión de producto end-to-end: investigación, desarrollo y optimización.'
+        b3: 'Gestión de producto integral: investigación, desarrollo y optimización.'
       },
       e2: {
-        period: 'Feb 2024 — Jun 2024',
+        period: 'Feb 2024 / Jun 2024',
         role: 'UI Designer',
         b1: 'Diseño UI para web y WebApp de proyecto crypto vault, incluyendo el Design System completo.',
         b2: 'Creación de componentes, sistema de color y tipografía alineados a la identidad de marca.',
         b3: 'Contenido gráfico para redes sociales.'
       },
       e3: {
-        period: 'Feb 2022 — Ago 2022',
+        period: 'Feb 2022 / Ago 2022',
         role: 'Semi Sr. Graphic Designer',
         b1: 'Diseño gráfico para redes sociales (principalmente Twitter/X) orientado al ecosistema cripto.',
         b2: 'Edición de videos cortos para YouTube y LinkedIn.'
       },
       e4: {
-        period: 'Sep 2020 — Feb 2022',
+        period: 'Sep 2020 / Feb 2022',
         role: 'Semi Sr. Graphic Designer',
         b1: 'Contenido gráfico para redes sociales, diseño de presentaciones y edición de reels para clientes.',
         b2: 'Gráfica impresa: flyers, pósters de eventos, packaging y piezas promocionales.'
       },
       e5: {
-        period: 'Ago 2018 — Sep 2021',
+        period: 'Ago 2018 / Sep 2021',
         role: 'Graphic Designer',
         company: 'Municipalidad de Plottier',
         b1: 'Creación de branding para áreas internas municipales y campañas de ciudad.',
         b2: 'Contenido institucional impreso y digital: eventos, folletería, certificados, flyers y redes sociales.'
       },
       e6: {
-        period: 'Mar 2015 — Dic 2015',
+        period: 'Mar 2015 / Dic 2015',
         role: 'Auxiliar Docente en Diseño Editorial',
         company: 'Cátedra de Diseño Editorial',
         b1: 'Asistencia a estudiantes en proyectos editoriales, grillas de diagramación y estilos tipográficos.',
         b2: 'Corrección de exámenes finales junto al docente titular.'
       },
-      c0: 'WordPress — Coderhouse',
-      c1: 'Prototyping — Coderhouse',
-      c2: 'UX/UI Design — Coderhouse',
-      c3: '3D Modeling (Blender) — Domestika'
+      c0: 'WordPress · Coderhouse',
+      c1: 'Prototyping · Coderhouse',
+      c2: 'UX/UI Design · Coderhouse',
+      c3: '3D Modeling (Blender) · Domestika'
     },
     footer: {
       kicker: 'CONTACTO DIRECTO',
@@ -265,7 +265,7 @@ window.TRANSLATIONS = {
   },
 
   en: {
-    pageTitle: 'Nicolás Niebas Petruzzelli — Senior Visual & Graphic Designer · Branding · UI',
+    pageTitle: 'Nicolás Niebas Petruzzelli · Senior Visual & Graphic Designer · Branding · UI',
     nav: {
       about: 'ABOUT',
       work: 'SELECTED WORK',
@@ -290,7 +290,7 @@ window.TRANSLATIONS = {
     about: {
       title: 'ABOUT',
       statement:
-        'I’m Nicolás Niebas, a Senior Visual & Graphic Designer specializing in Brand Systems, Campaign Design, and UI — based in Buenos Aires and working globally.',
+        'I’m Nicolás Niebas, a Senior Visual & Graphic Designer specializing in Brand Systems, Campaign Design, and UI. Based in Buenos Aires and working globally.',
       statYears: 'Years of experience',
       statProjects: 'Shipped projects',
       statLocation: 'Buenos Aires · Global',
@@ -301,7 +301,7 @@ window.TRANSLATIONS = {
       bio1:
         'I partner with international agencies, creative studios, and fast-moving startups to build distinctive brands and conversion-ready digital experiences. Detail-driven and strategic, I bridge sharp editorial taste with commercial clarity.',
       bio2:
-        'My work spans performance-driven social campaigns, visual identities, short-form motion, and UI design — uniting typography, hierarchy, and scalable design systems built to perform across channels.',
+        'My work spans performance-driven social campaigns, visual identities, short-form motion, and UI design, uniting typography, hierarchy, and scalable design systems built to perform across channels.',
       hardTitle: 'CORE CAPABILITIES',
       hard1: 'Art Direction & Campaign Design',
       hard2: 'Layout Systems & Visual Hierarchy',
@@ -319,7 +319,7 @@ window.TRANSLATIONS = {
       soft6: 'Continuous self-directed learning',
       soft7: 'Solution-oriented mindset',
       softwareTitle: 'SOFTWARE & STACK',
-      softwareDesc: 'Core production tools grouped by discipline — no arbitrary percentage bars.',
+      softwareDesc: 'Core production tools grouped by discipline, with no arbitrary percentage bars.',
       stackGroups: {
         visual: 'Core Visual & Brand',
         web: 'Web & Interactive',
@@ -340,21 +340,21 @@ window.TRANSLATIONS = {
       allSocialKicker: '01 · SOCIAL MEDIA & CAMPAIGNS',
       allSocialTitle: 'Social & Campaign Graphics',
       allSocialDesc:
-        'High-converting ad creatives, editorial carousels, and visual campaign systems built for agencies and international brands to stop the scroll.',
+        'Visual pieces crafted in Figma combined with Photoshop for high-impact results, blending a cinematic and premium aesthetic while respecting each brand’s identity and the topic of every post.',
       allSocialCtaFeatured: 'View 10 featured →',
       allSocialCtaArchive: 'Explore all 52 pieces →',
 
       allVideoKicker: '02 · VIDEO EDITING & MOTION',
       allVideoTitle: 'Video Editing & Motion',
       allVideoDesc:
-        'Short-form reels, motion graphics, and product promos crafted for digital campaigns — muted by default for a smooth, non-intrusive browse.',
+        'Short-form reels, motion graphics, and product promos crafted for digital campaigns, muted by default for a smooth, non-intrusive browse.',
       allVideoCtaFeatured: 'View 5 featured →',
       allVideoCtaArchive: 'Explore all 10 videos →',
 
       allBrandingKicker: '03 · BRAND IDENTITY',
       allBrandingTitle: 'Branding & Logotypes',
       allBrandingDesc:
-        'Custom marks and cohesive visual identities for startups, commerce, and institutions — distilling each business into a sharp, memorable signature.',
+        'Custom marks and cohesive visual identities for startups, commerce, and institutions, distilling each business into a sharp, memorable signature.',
       allBrandingCtaFeatured: 'View 6 featured →',
       allBrandingCtaArchive: 'Explore all 13 logos →',
 
@@ -367,10 +367,10 @@ window.TRANSLATIONS = {
 
       socialHeading: 'Social Media & Campaign Graphics',
       socialDesc:
-        'Curated selection of commercial campaigns, spotlights, and editorial systems. Use the arrows or drag horizontally to browse.',
+        'Social creatives produced in Figma combined with Photoshop for high-craft results, pairing a cinematic, premium visual style with strict respect for each brand’s identity and the specific subject of every post. Use the arrows or drag horizontally to browse.',
       videoHeading: 'Video Editing & Motion Graphics',
       videoDesc:
-        'Reels, animations, and social video pieces. Muted by default so nothing is intrusive — toggle sound on any video whenever you like.',
+        'Reels, animations, and social video pieces. Muted by default so nothing is intrusive, and you can toggle sound on any video whenever you like.',
       videoMutedLabel: 'Muted',
       videoSoundLabel: 'Sound on',
       dragHint: 'Drag or use arrows',
@@ -396,12 +396,12 @@ window.TRANSLATIONS = {
 
       ux: {
         nika: {
-          title: 'NIKA STUDIO — WEB DESIGN & AI',
+          title: 'NIKA STUDIO · WEB DESIGN & AI',
           role: 'Own Studio · Branding, Web Design & AI Assistant',
           short:
             'Official website for my custom branding & web design studio, featuring an embedded AI assistant that clarifies scope and quotes instantly.',
           full:
-            'Nika Studio is the digital home of my Buenos Aires-based art direction, branding, and custom web design studio — crafted without generic templates for fast-turnaround Landing Pages, Institutional Sites, and Custom Web builds.',
+            'Nika Studio is the digital home of my Buenos Aires-based art direction, branding, and custom web design studio, crafted without generic templates for fast-turnaround Landing Pages, Institutional Sites, and Custom Web builds.',
           deliverables: ['Web Design & Development', 'AI Assistant (Nika AI)', 'Branding & Art Direction', 'Responsive ES / EN']
         },
         report: {
@@ -446,7 +446,7 @@ window.TRANSLATIONS = {
           deliverables: ['UX/UI Case Study', 'Transit Map UI', 'User Flows', 'Interactive Prototype']
         },
         nike: {
-          title: 'NIKE × DIGIMON — WEB PROTOTYPE',
+          title: 'NIKE × DIGIMON · WEB PROTOTYPE',
           role: 'Experimental / Concept · Desktop & Mobile (Light / Dark)',
           short:
             'Self-initiated limited-edition sneaker drop prototype ("Digivolve Your Game") crafted across Light and Dark modes.',
@@ -460,57 +460,57 @@ window.TRANSLATIONS = {
       title: 'EXPERIENCE',
       coursesLabel: 'EDUCATION & CERTIFICATIONS',
       e0: {
-        period: 'Dec 2024 — Present',
+        period: 'Dec 2024 / Present',
         role: 'Senior Visual Designer',
         b1: 'Graphic design & campaign direction for social media while leading visual initiatives alongside cross-functional teams.',
         b2: 'UI design for the company website and platform in close partnership with UX/UI and Project Management.',
         b3: 'Executive Google Slides decks for client pitches, internal documentation, and IP showcases.'
       },
       e1: {
-        period: 'Jan 2015 — Present',
+        period: 'Jan 2015 / Present',
         role: 'Sr. Freelance Graphic & UI Designer',
         company: 'Independent',
         b1: 'Designed brand identities, editorial collateral, brochures, and performance marketing assets for international and LATAM clients.',
         b2: 'UI design delivering responsive web and mobile prototypes, multi-state component libraries, and micro-interactions.',
-        b3: 'End-to-end visual delivery from discovery and art direction to developer handoff.'
+        b3: 'Complete visual delivery from discovery and art direction to developer handoff.'
       },
       e2: {
-        period: 'Feb 2024 — Jun 2024',
+        period: 'Feb 2024 / Jun 2024',
         role: 'UI Designer',
         b1: 'Web and WebApp UI design plus complete Design System for a crypto vault product.',
         b2: 'Built reusable UI components, color architecture, and typography aligned to brand guidelines.',
         b3: 'Social media visual campaigns supporting product launches.'
       },
       e3: {
-        period: 'Feb 2022 — Aug 2022',
+        period: 'Feb 2022 / Aug 2022',
         role: 'Mid-Level Graphic Designer',
         b1: 'Social media graphic design (primarily X/Twitter) tailored to cryptocurrency and Web3 audiences.',
         b2: 'Short-form video editing for YouTube and LinkedIn campaigns.'
       },
       e4: {
-        period: 'Sep 2020 — Feb 2022',
+        period: 'Sep 2020 / Feb 2022',
         role: 'Mid-Level Graphic Designer',
         b1: 'Social media visual campaigns, client pitch decks, and short-form social reel editing.',
         b2: 'Print collateral including flyers, event posters, packaging, and promotional assets.'
       },
       e5: {
-        period: 'Aug 2018 — Sep 2021',
+        period: 'Aug 2018 / Sep 2021',
         role: 'Graphic Designer',
         company: 'Plottier City Hall',
         b1: 'Brand identity systems for municipal departments and city-wide public campaigns.',
         b2: 'Print and digital institutional collateral: events, brochures, certificates, flyers, and social media.'
       },
       e6: {
-        period: 'Mar 2015 — Dec 2015',
-        role: 'Teaching Assistant — Editorial Design',
+        period: 'Mar 2015 / Dec 2015',
+        role: 'Teaching Assistant, Editorial Design',
         company: 'Editorial Design Chair',
         b1: 'Mentored students on editorial layouts, grid systems, and typographic hierarchy.',
         b2: 'Evaluated final editorial examinations alongside the lead professor.'
       },
-      c0: 'WordPress — Coderhouse',
-      c1: 'Prototyping — Coderhouse',
-      c2: 'UX/UI Design — Coderhouse',
-      c3: '3D Modeling (Blender) — Domestika'
+      c0: 'WordPress · Coderhouse',
+      c1: 'Prototyping · Coderhouse',
+      c2: 'UX/UI Design · Coderhouse',
+      c3: '3D Modeling (Blender) · Domestika'
     },
     footer: {
       kicker: 'DIRECT CONTACT',

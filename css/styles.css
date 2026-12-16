@@ -194,14 +194,22 @@ img {
 }
 
 .nav-link--resume {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.9);
-  padding: 7px 13px;
+  background-color: #ff54a8;
+  border: 1px solid #ff73b8;
+  color: var(--ink);
+  font-weight: 700;
+  padding: 7px 14px;
+  box-shadow: 0 0 18px rgba(255, 84, 168, 0.34);
+  transition: background-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
 }
 
-.nav-link--resume:hover {
-  border-color: rgba(255, 255, 255, 0.6);
-  background-color: rgba(255, 255, 255, 0.14);
+.nav-link--resume:hover,
+.nav-link--resume:focus-visible {
+  background-color: #ff6cb5;
+  border-color: #ff8bc4;
+  color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 22px rgba(255, 84, 168, 0.5);
 }
 
 .nav-right {
@@ -329,6 +337,18 @@ img {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-link--resume {
+  margin-top: 10px;
+  padding: 11px 16px;
+  border-bottom: none;
+  border-radius: 9999px;
+  background-color: #ff54a8;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(255, 84, 168, 0.32);
 }
 
 .mobile-drawer-footer {
@@ -1006,11 +1026,12 @@ img {
 }
 
 .skills-list li::before {
-  content: '—';
+  content: '·';
   position: absolute;
-  left: 0;
+  left: 2px;
   color: var(--ink-subtle);
   font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 .discipline-tags {
