@@ -4,9 +4,8 @@
    - Fluid interactive ASCII Hero background
    - Real-time Buenos Aires, Argentina clock (America/Argentina/Buenos_Aires)
    - Sticky right-edge section stepper (01-04) + navbar active highlight
-   - Work Tabs: OVERVIEW -> SOCIAL MEDIA -> VIDEO & MOTION -> BRANDING -> UX/UI & WEB
-   - Curated Featured Selection (25) vs. Full Archive (82) toggle across all tabs
-   - Muted-by-default Video & Motion carousel + Lightbox
+   - Strict Senior Curation Work Tabs:
+     ALL -> 01 BRANDING (Top 6) -> 02 UI & WEB (Top 4) -> 03 CAMPAIGNS (Top 10)
    - UX/UI project blocks + rich modal with Challenge, Impact, Screens & Tools
    - Smart Monstro tonal check + One-click email copy + mobile drawer
    ========================================================================== */
@@ -39,26 +38,17 @@
     currentLang = 'es';
   }
 
-  let isArchiveExpanded = false;
-
   function getDictValue(dict, path) {
     return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), dict);
   }
 
-  function getFilteredList(list) {
+  function getFeaturedList(list) {
     if (!Array.isArray(list)) return [];
-    if (isArchiveExpanded) return list;
     const featured = list.filter((item) => item.featured);
     return featured.length ? featured : list;
   }
 
-  // Forward declarations for UI sync hooks
   let updateSocialCarouselUI = null;
-  let updateVideoCarouselUI = null;
-  let syncVisibleVideos = null;
-  let pauseAllCarouselVideos = null;
-  let syncGlobalMutePillLabel = null;
-  let syncArchiveUI = null;
 
   // =========================================================================
   // 1. LANGUAGE SWITCHING (ES / EN) + URL QUERY SYNC
@@ -108,13 +98,6 @@
       btn.classList.toggle('is-active', isMatch);
       btn.setAttribute('aria-pressed', String(isMatch));
     });
-
-    if (typeof syncGlobalMutePillLabel === 'function') {
-      syncGlobalMutePillLabel();
-    }
-    if (typeof syncArchiveUI === 'function') {
-      syncArchiveUI();
-    }
   }
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -214,19 +197,18 @@
   updateScrollState();
 
   // =========================================================================
-  // 5. WORK TABS (OVERVIEW -> SOCIAL -> VIDEO & MOTION -> BRANDING -> UX/UI)
+  // 5. WORK FILTER TABS (ALL -> 01 BRANDING | 02 UI & WEB | 03 CAMPAIGNS)
   // =========================================================================
   const tabBtns = document.querySelectorAll('[role="tab"][data-tab]');
   const workPanels = {
-    all: document.getElementById('panel-all'),
-    social: document.getElementById('panel-social'),
-    video: document.getElementById('panel-video'),
     branding: document.getElementById('panel-branding'),
-    uxui: document.getElementById('panel-uxui')
+    uxui: document.getElementById('panel-uxui'),
+    social: document.getElementById('panel-social')
   };
 
   function activateWorkTab(target) {
-    if (!workPanels[target]) return;
+    const showAll = target === 'all';
+    if (!showAll && !workPanels[target]) return;
 
     tabBtns.forEach((b) => {
       const active = b.getAttribute('data-tab') === target;
@@ -237,21 +219,15 @@
     Object.keys(workPanels).forEach((key) => {
       const panel = workPanels[key];
       if (!panel) return;
-      const show = key === target;
+      const show = showAll || key === target;
       panel.hidden = !show;
       panel.classList.toggle('is-active', show);
     });
 
     requestAnimationFrame(() => {
       updateScrollState();
-      if (target === 'social' && typeof updateSocialCarouselUI === 'function') {
+      if ((showAll || target === 'social') && typeof updateSocialCarouselUI === 'function') {
         updateSocialCarouselUI();
-      }
-      if (target === 'video') {
-        if (typeof updateVideoCarouselUI === 'function') updateVideoCarouselUI();
-        if (typeof syncVisibleVideos === 'function') syncVisibleVideos();
-      } else if (typeof pauseAllCarouselVideos === 'function') {
-        pauseAllCarouselVideos();
       }
     });
   }
@@ -260,637 +236,12 @@
     btn.addEventListener('click', () => activateWorkTab(btn.getAttribute('data-tab')));
   });
 
-  document.querySelectorAll('[data-jump-tab]').forEach((card) => {
-    const go = () => {
-      const target = card.getAttribute('data-jump-tab');
-      activateWorkTab(target);
-      const workSec = document.getElementById('work');
-      if (workSec) workSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    card.addEventListener('click', go);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        go();
-      }
-    });
-  });
-
   // =========================================================================
-  // 6. SOCIAL MEDIA DRAGGABLE & ARROW-NAVIGABLE CAROUSEL + LIGHTBOX
-  // =========================================================================
-  const socialTrack = document.getElementById('social-track');
-  const socialPrev = document.getElementById('social-prev');
-  const socialNext = document.getElementById('social-next');
-  const socialCounter = document.getElementById('social-counter');
-  const allSocialItems = (window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.socialMedia) || [];
-  let visibleSocialItems = [];
-
-  const lightbox = document.getElementById('image-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const lightboxClose = document.getElementById('lightbox-close');
-  const lightboxPrev = document.getElementById('lightbox-prev');
-  const lightboxNext = document.getElementById('lightbox-next');
-  let lightboxIndex = 0;
-
-  function openLightbox(idx) {
-    if (!lightbox || !visibleSocialItems.length) return;
-    lightboxIndex = (idx + visibleSocialItems.length) % visibleSocialItems.length;
-    const item = visibleSocialItems[lightboxIndex];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.title;
-    lightboxCaption.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(visibleSocialItems.length).padStart(2, '0')} — ${item.title}`;
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener('click', () => openLightbox(lightboxIndex - 1));
-  if (lightboxNext) lightboxNext.addEventListener('click', () => openLightbox(lightboxIndex + 1));
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
-  function renderSocialGallery(resetScroll) {
-    if (!socialTrack || !allSocialItems.length) return;
-    visibleSocialItems = getFilteredList(allSocialItems);
-    socialTrack.innerHTML = '';
-
-    const frag = document.createDocumentFragment();
-    visibleSocialItems.forEach((item, idx) => {
-      const slide = document.createElement('div');
-      slide.className = 'social-slide';
-      slide.dataset.index = String(idx);
-
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = item.title;
-      if (item.w) img.width = item.w;
-      if (item.h) img.height = item.h;
-      img.loading = idx < 5 ? 'eager' : 'lazy';
-      img.decoding = 'async';
-      img.draggable = false;
-
-      const zoomBtn = document.createElement('button');
-      zoomBtn.type = 'button';
-      zoomBtn.className = 'social-slide-zoom';
-      zoomBtn.setAttribute('aria-label', `Ver ${item.title}`);
-      zoomBtn.textContent = '↗';
-      zoomBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openLightbox(idx);
-      });
-
-      slide.appendChild(img);
-      slide.appendChild(zoomBtn);
-      frag.appendChild(slide);
-    });
-
-    socialTrack.appendChild(frag);
-    if (resetScroll) socialTrack.scrollLeft = 0;
-    if (typeof updateSocialCarouselUI === 'function') updateSocialCarouselUI();
-  }
-
-  if (socialTrack && allSocialItems.length) {
-    updateSocialCarouselUI = function () {
-      const maxScroll = Math.max(0, socialTrack.scrollWidth - socialTrack.clientWidth);
-      if (socialPrev) socialPrev.disabled = socialTrack.scrollLeft <= 6;
-      if (socialNext) socialNext.disabled = socialTrack.scrollLeft >= maxScroll - 6;
-
-      if (socialCounter) {
-        const slides = socialTrack.children;
-        const leftEdge = socialTrack.scrollLeft + 48;
-        let currentIdx = 1;
-        for (let i = 0; i < slides.length; i++) {
-          if (slides[i].offsetLeft <= leftEdge) {
-            currentIdx = i + 1;
-          } else {
-            break;
-          }
-        }
-        socialCounter.textContent = `${String(currentIdx).padStart(2, '0')} / ${String(visibleSocialItems.length).padStart(2, '0')}`;
-      }
-    };
-
-    function scrollByStep(direction) {
-      const step = Math.max(280, Math.round(socialTrack.clientWidth * 0.68));
-      socialTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-
-    if (socialPrev) socialPrev.addEventListener('click', () => scrollByStep(-1));
-    if (socialNext) socialNext.addEventListener('click', () => scrollByStep(1));
-
-    let isPointerDown = false;
-    let startX = 0;
-    let startScrollLeft = 0;
-    let draggedDistance = 0;
-    let lastX = 0;
-    let velocity = 0;
-    let momentumRaf = null;
-
-    function stopMomentum() {
-      if (momentumRaf) {
-        cancelAnimationFrame(momentumRaf);
-        momentumRaf = null;
-      }
-    }
-
-    socialTrack.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') return;
-      if (e.target.closest('.social-slide-zoom')) return;
-
-      stopMomentum();
-      isPointerDown = true;
-      draggedDistance = 0;
-      startX = e.clientX;
-      lastX = e.clientX;
-      startScrollLeft = socialTrack.scrollLeft;
-      velocity = 0;
-      socialTrack.classList.add('is-dragging');
-      socialTrack.setPointerCapture(e.pointerId);
-    });
-
-    socialTrack.addEventListener('pointermove', (e) => {
-      if (!isPointerDown) return;
-      const dx = e.clientX - startX;
-      draggedDistance = Math.max(draggedDistance, Math.abs(dx));
-      velocity = e.clientX - lastX;
-      lastX = e.clientX;
-      socialTrack.scrollLeft = startScrollLeft - dx;
-    });
-
-    function endDrag(e) {
-      if (!isPointerDown) return;
-      isPointerDown = false;
-      socialTrack.classList.remove('is-dragging');
-      if (e && socialTrack.hasPointerCapture(e.pointerId)) {
-        socialTrack.releasePointerCapture(e.pointerId);
-      }
-
-      if (draggedDistance < 8 && e) {
-        const slide = e.target.closest('.social-slide');
-        if (slide && slide.dataset.index !== undefined) {
-          openLightbox(Number(slide.dataset.index));
-          return;
-        }
-      }
-
-      let v = velocity * 1.15;
-      function glide() {
-        if (Math.abs(v) < 0.4) return;
-        socialTrack.scrollLeft -= v;
-        v *= 0.92;
-        momentumRaf = requestAnimationFrame(glide);
-      }
-      if (Math.abs(v) > 1.2) {
-        momentumRaf = requestAnimationFrame(glide);
-      }
-    }
-
-    socialTrack.addEventListener('pointerup', endDrag);
-    socialTrack.addEventListener('pointercancel', endDrag);
-
-    socialTrack.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        scrollByStep(1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        scrollByStep(-1);
-      }
-    });
-
-    socialTrack.addEventListener('scroll', updateSocialCarouselUI, { passive: true });
-    window.addEventListener('resize', updateSocialCarouselUI, { passive: true });
-    renderSocialGallery(false);
-  }
-
-  // =========================================================================
-  // 6B. VIDEO EDITING & MOTION CAROUSEL (Muted by default + Lightbox)
-  // =========================================================================
-  const videoTrack = document.getElementById('video-track');
-  const videoPrev = document.getElementById('video-prev');
-  const videoNext = document.getElementById('video-next');
-  const videoCounter = document.getElementById('video-counter');
-  const videoGlobalMuteBtn = document.getElementById('video-global-mute');
-  const videoGlobalMuteLabel = document.getElementById('video-global-mute-label');
-  const allVideoItems = (window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.videoEditing) || [];
-  let visibleVideoItems = [];
-
-  const videoLightbox = document.getElementById('video-lightbox');
-  const videoLightboxPlayer = document.getElementById('video-lightbox-player');
-  const videoLightboxCaption = document.getElementById('video-lightbox-caption');
-  const videoLightboxClose = document.getElementById('video-lightbox-close');
-  const videoLightboxPrev = document.getElementById('video-lightbox-prev');
-  const videoLightboxNext = document.getElementById('video-lightbox-next');
-  let videoLightboxIndex = 0;
-
-  let videoSlideRefs = [];
-  let activeUnmutedIndex = -1;
-  let videoPanelInViewport = true;
-  let vidObserver = null;
-
-  syncGlobalMutePillLabel = function () {
-    if (!videoGlobalMuteBtn || !videoGlobalMuteLabel) return;
-    const isMuted = activeUnmutedIndex === -1;
-    videoGlobalMuteBtn.classList.toggle('is-muted', isMuted);
-    videoGlobalMuteBtn.setAttribute('aria-pressed', String(isMuted));
-    const dict = window.TRANSLATIONS && window.TRANSLATIONS[currentLang];
-    const key = isMuted ? 'work.videoMutedLabel' : 'work.videoSoundLabel';
-    const text = getDictValue(dict, key) || (isMuted ? 'Silenciado' : 'Sonido activo');
-    videoGlobalMuteLabel.textContent = text;
-  };
-
-  function setSlideUnmuted(targetIdx) {
-    activeUnmutedIndex = targetIdx;
-    videoSlideRefs.forEach((ref, idx) => {
-      const unmute = idx === targetIdx;
-      ref.video.muted = !unmute;
-      ref.muteBtn.classList.toggle('is-unmuted', unmute);
-      ref.muteBtn.classList.toggle('is-active', unmute);
-      ref.muteBtn.setAttribute('aria-pressed', String(unmute));
-      ref.muteBtn.setAttribute('aria-label', unmute ? `Silenciar ${ref.item.title}` : `Activar sonido en ${ref.item.title}`);
-      if (unmute) {
-        ref.userPaused = false;
-        ref.playBtn.classList.remove('is-paused');
-        ref.video.play().catch(() => {});
-      }
-    });
-    syncGlobalMutePillLabel();
-  }
-
-  pauseAllCarouselVideos = function () {
-    setSlideUnmuted(-1);
-    videoSlideRefs.forEach((ref) => {
-      if (!ref.video.paused) {
-        ref.video.pause();
-      }
-    });
-  };
-
-  function openVideoLightbox(idx) {
-    if (!videoLightbox || !videoLightboxPlayer || !visibleVideoItems.length) return;
-    const keepUnmuted = activeUnmutedIndex === idx;
-    pauseAllCarouselVideos();
-
-    videoLightboxIndex = (idx + visibleVideoItems.length) % visibleVideoItems.length;
-    const item = visibleVideoItems[videoLightboxIndex];
-    videoLightboxPlayer.src = encodeURI(item.src);
-    videoLightboxPlayer.muted = !keepUnmuted;
-    videoLightboxCaption.textContent = `${String(videoLightboxIndex + 1).padStart(2, '0')} / ${String(visibleVideoItems.length).padStart(2, '0')} — ${item.title}`;
-    videoLightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    videoLightboxPlayer.play().catch(() => {});
-  }
-
-  function closeVideoLightbox() {
-    if (!videoLightbox || !videoLightboxPlayer) return;
-    videoLightboxPlayer.pause();
-    videoLightboxPlayer.removeAttribute('src');
-    videoLightboxPlayer.load();
-    videoLightbox.hidden = true;
-    document.body.style.overflow = '';
-    if (typeof syncVisibleVideos === 'function') syncVisibleVideos();
-  }
-
-  if (videoLightboxClose) videoLightboxClose.addEventListener('click', closeVideoLightbox);
-  if (videoLightboxPrev) videoLightboxPrev.addEventListener('click', () => openVideoLightbox(videoLightboxIndex - 1));
-  if (videoLightboxNext) videoLightboxNext.addEventListener('click', () => openVideoLightbox(videoLightboxIndex + 1));
-  if (videoLightbox) {
-    videoLightbox.addEventListener('click', (e) => {
-      if (e.target === videoLightbox) closeVideoLightbox();
-    });
-  }
-
-  function getCurrentVideoIndex() {
-    if (!videoTrack) return 0;
-    const slides = videoTrack.children;
-    const leftEdge = videoTrack.scrollLeft + 48;
-    let currentIdx = 0;
-    for (let i = 0; i < slides.length; i++) {
-      if (slides[i].offsetLeft <= leftEdge) {
-        currentIdx = i;
-      } else {
-        break;
-      }
-    }
-    return currentIdx;
-  }
-
-  syncVisibleVideos = function () {
-    const panelVisible = workPanels.video && !workPanels.video.hidden && videoPanelInViewport;
-    const lightboxOpen = videoLightbox && !videoLightbox.hidden;
-    videoSlideRefs.forEach((ref, idx) => {
-      if (panelVisible && !lightboxOpen && ref.isVisible && !ref.userPaused) {
-        ref.video.play().catch(() => {});
-      } else {
-        if (!ref.video.paused) ref.video.pause();
-        if (activeUnmutedIndex === idx && (!panelVisible || !ref.isVisible)) {
-          setSlideUnmuted(-1);
-        }
-      }
-    });
-  };
-
-  function renderVideoGallery(resetScroll) {
-    if (!videoTrack || !allVideoItems.length) return;
-    pauseAllCarouselVideos();
-    if (vidObserver) {
-      vidObserver.disconnect();
-      vidObserver = null;
-    }
-
-    visibleVideoItems = getFilteredList(allVideoItems);
-    videoSlideRefs = [];
-    videoTrack.innerHTML = '';
-
-    const frag = document.createDocumentFragment();
-    visibleVideoItems.forEach((item, idx) => {
-      const slide = document.createElement('div');
-      const isWide = item.w && item.h && item.w / item.h > 1.25;
-      slide.className = `video-slide${isWide ? ' video-slide--wide' : ''}`;
-      slide.dataset.index = String(idx);
-      if (item.w && item.h) {
-        slide.style.setProperty('--video-ratio', `${item.w} / ${item.h}`);
-      }
-
-      const video = document.createElement('video');
-      video.src = `${encodeURI(item.src)}#t=0.1`;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.setAttribute('muted', '');
-      video.setAttribute('playsinline', '');
-      video.preload = 'metadata';
-      video.setAttribute('aria-label', item.title);
-
-      const overlay = document.createElement('div');
-      overlay.className = 'video-slide-overlay';
-
-      const meta = document.createElement('div');
-      meta.className = 'video-slide-meta';
-      meta.innerHTML = `<span class="video-slide-title">${item.title}</span>${item.duration ? `<span class="video-slide-duration">${item.duration}</span>` : ''}`;
-
-      const controls = document.createElement('div');
-      controls.className = 'video-slide-controls';
-
-      const muteBtn = document.createElement('button');
-      muteBtn.type = 'button';
-      muteBtn.className = 'video-ctrl-btn video-ctrl-btn--mute';
-      muteBtn.setAttribute('aria-pressed', 'false');
-      muteBtn.setAttribute('aria-label', `Activar sonido en ${item.title}`);
-      muteBtn.innerHTML = `
-        <svg class="icon-muted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z" />
-          <line x1="23" y1="9" x2="17" y2="15" />
-          <line x1="17" y1="9" x2="23" y2="15" />
-        </svg>
-        <svg class="icon-unmuted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-        </svg>
-      `;
-
-      const playBtn = document.createElement('button');
-      playBtn.type = 'button';
-      playBtn.className = 'video-ctrl-btn video-ctrl-btn--play';
-      playBtn.setAttribute('aria-label', `Pausar o reproducir ${item.title}`);
-      playBtn.innerHTML = `
-        <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-          <rect x="6" y="4" width="4" height="16" rx="1" />
-          <rect x="14" y="4" width="4" height="16" rx="1" />
-        </svg>
-        <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-          <polygon points="6,4 20,12 6,20" />
-        </svg>
-      `;
-
-      const zoomBtn = document.createElement('button');
-      zoomBtn.type = 'button';
-      zoomBtn.className = 'video-ctrl-btn video-ctrl-btn--zoom';
-      zoomBtn.setAttribute('aria-label', `Ampliar ${item.title}`);
-      zoomBtn.textContent = '↗';
-
-      const ref = { slide, video, muteBtn, playBtn, item, userPaused: false, isVisible: false };
-      videoSlideRefs.push(ref);
-
-      muteBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (activeUnmutedIndex === idx) {
-          setSlideUnmuted(-1);
-        } else {
-          setSlideUnmuted(idx);
-        }
-      });
-
-      playBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (video.paused) {
-          ref.userPaused = false;
-          playBtn.classList.remove('is-paused');
-          video.play().catch(() => {});
-        } else {
-          ref.userPaused = true;
-          playBtn.classList.add('is-paused');
-          video.pause();
-        }
-      });
-
-      zoomBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openVideoLightbox(idx);
-      });
-
-      controls.appendChild(muteBtn);
-      controls.appendChild(playBtn);
-      controls.appendChild(zoomBtn);
-      overlay.appendChild(meta);
-      overlay.appendChild(controls);
-
-      slide.appendChild(video);
-      slide.appendChild(overlay);
-      frag.appendChild(slide);
-    });
-
-    videoTrack.appendChild(frag);
-    if (resetScroll) videoTrack.scrollLeft = 0;
-
-    if ('IntersectionObserver' in window) {
-      vidObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const idx = Number(entry.target.dataset.index);
-            const ref = videoSlideRefs[idx];
-            if (!ref) return;
-            ref.isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
-          });
-          syncVisibleVideos();
-        },
-        { root: videoTrack, threshold: [0, 0.3, 0.6] }
-      );
-      videoSlideRefs.forEach((ref) => vidObserver.observe(ref.slide));
-    } else {
-      videoSlideRefs.forEach((ref) => {
-        ref.isVisible = true;
-      });
-    }
-
-    if (typeof updateVideoCarouselUI === 'function') updateVideoCarouselUI();
-    syncGlobalMutePillLabel();
-  }
-
-  if (videoTrack && allVideoItems.length) {
-    if (videoGlobalMuteBtn) {
-      videoGlobalMuteBtn.addEventListener('click', () => {
-        if (activeUnmutedIndex !== -1) {
-          setSlideUnmuted(-1);
-        } else {
-          setSlideUnmuted(getCurrentVideoIndex());
-        }
-      });
-    }
-
-    if ('IntersectionObserver' in window && workPanels.video) {
-      const panelViewportObserver = new IntersectionObserver(
-        (entries) => {
-          videoPanelInViewport = entries[0] ? entries[0].isIntersecting : true;
-          syncVisibleVideos();
-        },
-        { threshold: 0.05 }
-      );
-      panelViewportObserver.observe(workPanels.video);
-    }
-
-    updateVideoCarouselUI = function () {
-      const maxScroll = Math.max(0, videoTrack.scrollWidth - videoTrack.clientWidth);
-      if (videoPrev) videoPrev.disabled = videoTrack.scrollLeft <= 6;
-      if (videoNext) videoNext.disabled = videoTrack.scrollLeft >= maxScroll - 6;
-
-      if (videoCounter) {
-        const currentIdx = getCurrentVideoIndex() + 1;
-        videoCounter.textContent = `${String(currentIdx).padStart(2, '0')} / ${String(visibleVideoItems.length).padStart(2, '0')}`;
-      }
-    };
-
-    function scrollVideoByStep(direction) {
-      const step = Math.max(280, Math.round(videoTrack.clientWidth * 0.68));
-      videoTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-
-    if (videoPrev) videoPrev.addEventListener('click', () => scrollVideoByStep(-1));
-    if (videoNext) videoNext.addEventListener('click', () => scrollVideoByStep(1));
-
-    let vPointerDown = false;
-    let vStartX = 0;
-    let vStartScrollLeft = 0;
-    let vDraggedDistance = 0;
-    let vLastX = 0;
-    let vVelocity = 0;
-    let vMomentumRaf = null;
-
-    function stopVideoMomentum() {
-      if (vMomentumRaf) {
-        cancelAnimationFrame(vMomentumRaf);
-        vMomentumRaf = null;
-      }
-    }
-
-    videoTrack.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') return;
-      if (e.target.closest('.video-slide-controls')) return;
-
-      stopVideoMomentum();
-      vPointerDown = true;
-      vDraggedDistance = 0;
-      vStartX = e.clientX;
-      vLastX = e.clientX;
-      vStartScrollLeft = videoTrack.scrollLeft;
-      vVelocity = 0;
-      videoTrack.classList.add('is-dragging');
-      videoTrack.setPointerCapture(e.pointerId);
-    });
-
-    videoTrack.addEventListener('pointermove', (e) => {
-      if (!vPointerDown) return;
-      const dx = e.clientX - vStartX;
-      vDraggedDistance = Math.max(vDraggedDistance, Math.abs(dx));
-      vVelocity = e.clientX - vLastX;
-      vLastX = e.clientX;
-      videoTrack.scrollLeft = vStartScrollLeft - dx;
-    });
-
-    function endVideoDrag(e) {
-      if (!vPointerDown) return;
-      vPointerDown = false;
-      videoTrack.classList.remove('is-dragging');
-      if (e && videoTrack.hasPointerCapture(e.pointerId)) {
-        videoTrack.releasePointerCapture(e.pointerId);
-      }
-
-      if (vDraggedDistance < 8 && e) {
-        const slide = e.target.closest('.video-slide');
-        if (slide && slide.dataset.index !== undefined) {
-          openVideoLightbox(Number(slide.dataset.index));
-          return;
-        }
-      }
-
-      let v = vVelocity * 1.15;
-      function glide() {
-        if (Math.abs(v) < 0.4) return;
-        videoTrack.scrollLeft -= v;
-        v *= 0.92;
-        vMomentumRaf = requestAnimationFrame(glide);
-      }
-      if (Math.abs(v) > 1.2) {
-        vMomentumRaf = requestAnimationFrame(glide);
-      }
-    }
-
-    videoTrack.addEventListener('pointerup', endVideoDrag);
-    videoTrack.addEventListener('pointercancel', endVideoDrag);
-
-    videoTrack.addEventListener('click', (e) => {
-      if (e.target.closest('.video-slide-controls')) return;
-      if (vDraggedDistance >= 8) return;
-      const slide = e.target.closest('.video-slide');
-      if (slide && slide.dataset.index !== undefined && window.matchMedia('(pointer: coarse)').matches) {
-        openVideoLightbox(Number(slide.dataset.index));
-      }
-    });
-
-    videoTrack.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        scrollVideoByStep(1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        scrollVideoByStep(-1);
-      }
-    });
-
-    videoTrack.addEventListener('scroll', updateVideoCarouselUI, { passive: true });
-    window.addEventListener('resize', updateVideoCarouselUI, { passive: true });
-    renderVideoGallery(false);
-  }
-
-  // =========================================================================
-  // 7. BRANDING NUMBERED LOGO GRID (Curated Top 6 vs. Full 13 Archive)
+  // 6. 01 · BRAND IDENTITY & SYSTEMS (Top 6 Curated Logos)
   // =========================================================================
   const brandingGrid = document.getElementById('branding-grid');
   const brandingCountBadge = document.getElementById('branding-count-badge');
-  const allBrandingLogos = (window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.brandingLogos) || [];
+  const featuredLogos = getFeaturedList((window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.brandingLogos) || []);
 
   function checkLightLogoSource(imgEl) {
     if (window.location.protocol === 'file:') return;
@@ -918,13 +269,9 @@
     }
   }
 
-  function renderBrandingGrid() {
-    if (!brandingGrid || !allBrandingLogos.length) return;
-    const logos = getFilteredList(allBrandingLogos);
-    brandingGrid.innerHTML = '';
-
+  if (brandingGrid && featuredLogos.length) {
     const frag = document.createDocumentFragment();
-    logos.forEach((logo, idx) => {
+    featuredLogos.forEach((logo, idx) => {
       const cell = document.createElement('div');
       cell.className = 'brand-cell';
 
@@ -937,7 +284,7 @@
 
       const img = document.createElement('img');
       img.src = logo.src;
-      img.alt = `${logo.name} — Logo`;
+      img.alt = `${logo.name} logo`;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.draggable = false;
@@ -960,18 +307,16 @@
     brandingGrid.appendChild(frag);
 
     if (brandingCountBadge) {
-      brandingCountBadge.textContent = `${String(logos.length).padStart(2, '0')} LOGOS`;
+      brandingCountBadge.textContent = `${String(featuredLogos.length).padStart(2, '0')} IDENTITIES`;
     }
   }
 
-  renderBrandingGrid();
-
   // =========================================================================
-  // 8. UX/UI & WEB ORGANIZED PROJECTS + RICH MODAL (Challenge, Impact & Tools)
+  // 7. 02 · UI & WEB DESIGN (Top 4 Curated Product Cases + Case Modal)
   // =========================================================================
   const uxListEl = document.getElementById('uxui-projects-list');
   const uxCountBadge = document.getElementById('uxui-count-badge');
-  const allUxProjects = (window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.uxuiProjects) || [];
+  const featuredUxProjects = getFeaturedList((window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.uxuiProjects) || []);
 
   const modal = document.getElementById('project-modal');
   const modalClose = document.getElementById('modal-close');
@@ -1068,23 +413,14 @@
     document.body.style.overflow = '';
   }
 
-  function renderUxProjects() {
-    if (!uxListEl || !allUxProjects.length) return;
-    const projects = getFilteredList(allUxProjects);
-    uxListEl.innerHTML = '';
-
+  if (uxListEl && featuredUxProjects.length) {
     const frag = document.createDocumentFragment();
-    projects.forEach((project, idx) => {
+    featuredUxProjects.forEach((project, idx) => {
       const block = document.createElement('article');
       block.className = 'ux-project-block';
 
       const head = document.createElement('div');
       head.className = 'ux-project-head';
-
-      const conceptTagHtml =
-        project.tag === 'concept'
-          ? '<span class="ux-concept-badge" data-i18n="work.conceptBadge">Experimental / Concept</span>'
-          : '';
 
       const titleWrap = document.createElement('div');
       titleWrap.className = 'ux-project-title-wrap';
@@ -1093,7 +429,6 @@
           <span class="ux-project-num">${String(idx + 1).padStart(2, '0')}</span>
           <span data-i18n="work.ux.${project.key}.role"></span>
           <span>· ${project.year}</span>
-          ${conceptTagHtml}
         </div>
         <h3 class="ux-project-title" data-i18n="work.ux.${project.key}.title"></h3>
         <p class="ux-project-short" data-i18n="work.ux.${project.key}.short"></p>
@@ -1136,7 +471,7 @@
         card.className = 'ux-screen-card';
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `${pic.alt} — Ver detalle`);
+        card.setAttribute('aria-label', `${pic.alt} · Ver caso`);
 
         const img = document.createElement('img');
         img.src = pic.src;
@@ -1170,16 +505,10 @@
     });
 
     uxListEl.appendChild(frag);
-
-    const dict = window.TRANSLATIONS && window.TRANSLATIONS[currentLang];
-    if (dict) hydrateI18nInRoot(uxListEl, dict);
-
     if (uxCountBadge) {
-      uxCountBadge.textContent = `${String(projects.length).padStart(2, '0')} ${projects.length === 1 ? 'CASE' : 'CASES'}`;
+      uxCountBadge.textContent = `${String(featuredUxProjects.length).padStart(2, '0')} CASES`;
     }
   }
-
-  renderUxProjects();
 
   if (modalClose) modalClose.addEventListener('click', closeProjectModal);
   if (modal) {
@@ -1189,70 +518,200 @@
   }
 
   // =========================================================================
-  // 8B. CURATED FEATURED SELECTION vs. FULL ARCHIVE TOGGLE
+  // 8. 03 · CAMPAIGNS & VISUAL DESIGN (Top 10 Curated Carousel + Lightbox)
   // =========================================================================
-  const archiveToggleBtn = document.getElementById('work-archive-toggle');
-  const archiveHintEl = document.getElementById('work-archive-hint');
-  const overviewCtaEls = {
-    social: document.getElementById('overview-social-cta'),
-    video: document.getElementById('overview-video-cta'),
-    branding: document.getElementById('overview-branding-cta'),
-    uxui: document.getElementById('overview-uxui-cta')
-  };
+  const socialTrack = document.getElementById('social-track');
+  const socialPrev = document.getElementById('social-prev');
+  const socialNext = document.getElementById('social-next');
+  const socialCounter = document.getElementById('social-counter');
+  const featuredSocialItems = getFeaturedList((window.PORTFOLIO_ASSETS && window.PORTFOLIO_ASSETS.socialMedia) || []);
 
-  syncArchiveUI = function () {
-    const dict = window.TRANSLATIONS && window.TRANSLATIONS[currentLang];
-    if (!dict || !dict.work) return;
+  const lightbox = document.getElementById('image-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  let lightboxIndex = 0;
 
-    if (archiveToggleBtn) {
-      archiveToggleBtn.textContent = isArchiveExpanded ? dict.work.showFeaturedBtn : dict.work.viewArchiveBtn;
-      archiveToggleBtn.setAttribute('aria-expanded', String(isArchiveExpanded));
-      archiveToggleBtn.classList.toggle('is-expanded', isArchiveExpanded);
-    }
+  function openLightbox(idx) {
+    if (!lightbox || !featuredSocialItems.length) return;
+    lightboxIndex = (idx + featuredSocialItems.length) % featuredSocialItems.length;
+    const item = featuredSocialItems[lightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxCaption.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(featuredSocialItems.length).padStart(2, '0')} · ${item.title}`;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
 
-    if (archiveHintEl) {
-      archiveHintEl.textContent = isArchiveExpanded ? dict.work.archiveHintFull : dict.work.archiveHintFeatured;
-    }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
 
-    if (overviewCtaEls.social) {
-      overviewCtaEls.social.textContent = isArchiveExpanded ? dict.work.allSocialCtaArchive : dict.work.allSocialCtaFeatured;
-    }
-    if (overviewCtaEls.video) {
-      overviewCtaEls.video.textContent = isArchiveExpanded ? dict.work.allVideoCtaArchive : dict.work.allVideoCtaFeatured;
-    }
-    if (overviewCtaEls.branding) {
-      overviewCtaEls.branding.textContent = isArchiveExpanded ? dict.work.allBrandingCtaArchive : dict.work.allBrandingCtaFeatured;
-    }
-    if (overviewCtaEls.uxui) {
-      overviewCtaEls.uxui.textContent = isArchiveExpanded ? dict.work.allUxuiCtaArchive : dict.work.allUxuiCtaFeatured;
-    }
-  };
-
-  if (archiveToggleBtn) {
-    archiveToggleBtn.addEventListener('click', () => {
-      isArchiveExpanded = !isArchiveExpanded;
-      renderSocialGallery(true);
-      renderVideoGallery(true);
-      renderBrandingGrid();
-      renderUxProjects();
-      syncArchiveUI();
-      requestAnimationFrame(() => {
-        if (typeof syncVisibleVideos === 'function') syncVisibleVideos();
-      });
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => openLightbox(lightboxIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => openLightbox(lightboxIndex + 1));
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
     });
+  }
+
+  if (socialTrack && featuredSocialItems.length) {
+    const frag = document.createDocumentFragment();
+    featuredSocialItems.forEach((item, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'social-slide';
+      slide.dataset.index = String(idx);
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.title;
+      if (item.w) img.width = item.w;
+      if (item.h) img.height = item.h;
+      img.loading = idx < 5 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+
+      const zoomBtn = document.createElement('button');
+      zoomBtn.type = 'button';
+      zoomBtn.className = 'social-slide-zoom';
+      zoomBtn.setAttribute('aria-label', `Ver ${item.title}`);
+      zoomBtn.textContent = '↗';
+      zoomBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(idx);
+      });
+
+      slide.appendChild(img);
+      slide.appendChild(zoomBtn);
+      frag.appendChild(slide);
+    });
+    socialTrack.appendChild(frag);
+
+    updateSocialCarouselUI = function () {
+      const maxScroll = Math.max(0, socialTrack.scrollWidth - socialTrack.clientWidth);
+      if (socialPrev) socialPrev.disabled = socialTrack.scrollLeft <= 6;
+      if (socialNext) socialNext.disabled = socialTrack.scrollLeft >= maxScroll - 6;
+
+      if (socialCounter) {
+        const slides = socialTrack.children;
+        const leftEdge = socialTrack.scrollLeft + 48;
+        let currentIdx = 1;
+        for (let i = 0; i < slides.length; i++) {
+          if (slides[i].offsetLeft <= leftEdge) {
+            currentIdx = i + 1;
+          } else {
+            break;
+          }
+        }
+        socialCounter.textContent = `${String(currentIdx).padStart(2, '0')} / ${String(featuredSocialItems.length).padStart(2, '0')}`;
+      }
+    };
+
+    function scrollByStep(direction) {
+      const step = Math.max(280, Math.round(socialTrack.clientWidth * 0.68));
+      socialTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    if (socialPrev) socialPrev.addEventListener('click', () => scrollByStep(-1));
+    if (socialNext) socialNext.addEventListener('click', () => scrollByStep(1));
+
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let draggedDistance = 0;
+    let lastX = 0;
+    let velocity = 0;
+    let momentumRaf = null;
+
+    function stopMomentum() {
+      if (momentumRaf) {
+        cancelAnimationFrame(momentumRaf);
+        momentumRaf = null;
+      }
+    }
+
+    socialTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (e.target.closest('.social-slide-zoom')) return;
+
+      stopMomentum();
+      isPointerDown = true;
+      draggedDistance = 0;
+      startX = e.clientX;
+      lastX = e.clientX;
+      startScrollLeft = socialTrack.scrollLeft;
+      velocity = 0;
+      socialTrack.classList.add('is-dragging');
+      socialTrack.setPointerCapture(e.pointerId);
+    });
+
+    socialTrack.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - startX;
+      draggedDistance = Math.max(draggedDistance, Math.abs(dx));
+      velocity = e.clientX - lastX;
+      lastX = e.clientX;
+      socialTrack.scrollLeft = startScrollLeft - dx;
+    });
+
+    function endDrag(e) {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      socialTrack.classList.remove('is-dragging');
+      if (e && socialTrack.hasPointerCapture(e.pointerId)) {
+        socialTrack.releasePointerCapture(e.pointerId);
+      }
+
+      if (draggedDistance < 8 && e) {
+        const slide = e.target.closest('.social-slide');
+        if (slide && slide.dataset.index !== undefined) {
+          openLightbox(Number(slide.dataset.index));
+          return;
+        }
+      }
+
+      let v = velocity * 1.15;
+      function glide() {
+        if (Math.abs(v) < 0.4) return;
+        socialTrack.scrollLeft -= v;
+        v *= 0.92;
+        momentumRaf = requestAnimationFrame(glide);
+      }
+      if (Math.abs(v) > 1.2) {
+        momentumRaf = requestAnimationFrame(glide);
+      }
+    }
+
+    socialTrack.addEventListener('pointerup', endDrag);
+    socialTrack.addEventListener('pointercancel', endDrag);
+
+    socialTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollByStep(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollByStep(-1);
+      }
+    });
+
+    socialTrack.addEventListener('scroll', updateSocialCarouselUI, { passive: true });
+    window.addEventListener('resize', updateSocialCarouselUI, { passive: true });
+    updateSocialCarouselUI();
   }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (modal && !modal.hidden) closeProjectModal();
       if (lightbox && !lightbox.hidden) closeLightbox();
-      if (videoLightbox && !videoLightbox.hidden) closeVideoLightbox();
     } else if (lightbox && !lightbox.hidden) {
       if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
       if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
-    } else if (videoLightbox && !videoLightbox.hidden) {
-      if (e.key === 'ArrowLeft') openVideoLightbox(videoLightboxIndex - 1);
-      if (e.key === 'ArrowRight') openVideoLightbox(videoLightboxIndex + 1);
     }
   });
 
