@@ -23,8 +23,7 @@ window.TRANSLATIONS = {
       roles: 'SENIOR VISUAL DESIGNER & CREATIVE LEAD',
       valueProp:
         '+11 años liderando sistemas visuales, dirección de arte e interfaces digitales para estudios internacionales, startups y marcas globales. Combino criterio editorial, sistemas escalables y flujos acelerados con IA.',
-      locationLabel: 'BASE & ALCANCE',
-      locationVal: 'Buenos Aires · Global Remote',
+      nameLabel: 'NOMBRE',
       scroll: 'VER TRABAJOS',
       downloadCv: 'Descargar CV (PDF)'
     },
@@ -211,8 +210,7 @@ window.TRANSLATIONS = {
       roles: 'SENIOR VISUAL DESIGNER & CREATIVE LEAD',
       valueProp:
         '11+ years leading visual systems, art direction, and digital interfaces for international studios, startups, and global brands. Blending editorial craft, scalable systems, and AI-accelerated workflows.',
-      locationLabel: 'BASE & REACH',
-      locationVal: 'Buenos Aires · Global Remote',
+      nameLabel: 'NAME',
       scroll: 'SELECTED WORK',
       downloadCv: 'Download Resume (PDF)'
     },
