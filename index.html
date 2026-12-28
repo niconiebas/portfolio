@@ -17,7 +17,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=13" />
 </head>
 
 <body>
@@ -144,6 +144,7 @@
           <div class="hero-portrait-wrap">
             <img src="assets/niconiebas_pfp.png?v=2" alt="Nicolás Niebas Petruzzelli" class="hero-portrait-img"
               width="1129" height="1015" fetchpriority="high" decoding="async" draggable="false" />
+            <canvas id="portrait-glitch-canvas" class="hero-portrait-glitch" aria-hidden="true"></canvas>
           </div>
         </div>
 
@@ -460,7 +461,9 @@
                 <h3 class="panel-heading" data-i18n="work.socialHeading">Social & Key Visuals</h3>
                 <p class="panel-desc" data-i18n="work.socialDesc">
                   Dirección de arte, key visuals y piezas de alto impacto visual pensadas para elevar la narrativa de
-                  marca y responder a objetivos concretos de campaña.
+                  marca y responder a objetivos concretos de campaña. Los diseños se realizan combinando Figma,
+                  Photoshop e Illustrator en un mismo flujo de trabajo: de esta manera no solo se logra un excelente
+                  resultado, sino que también cobran más vida y profundidad.
                 </p>
               </div>
 
@@ -692,8 +695,9 @@
 
   <!-- Scripts -->
   <script src="js/gallery-data.js?v=8"></script>
-  <script src="js/translations.js?v=10"></script>
+  <script src="js/translations.js?v=11"></script>
   <script src="js/ascii-engine.js"></script>
+  <script src="js/portrait-glitch.js?v=1"></script>
   <script src="js/main.js?v=6"></script>
 </body>
 

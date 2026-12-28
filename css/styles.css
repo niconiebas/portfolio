@@ -481,6 +481,7 @@ img {
   justify-content: space-between;
   padding: 90px var(--gutter) 24px;
   overflow: hidden;
+  overflow-x: clip;
 }
 
 .hero-ascii-bg {
@@ -573,22 +574,43 @@ img {
   position: relative;
   z-index: 2;
   width: clamp(320px, 40vw, 560px);
+  aspect-ratio: 1129 / 1015;
   max-height: min(64vh, 560px);
   display: grid;
   place-items: center;
+  transform: translate(10.5%, 4%);
+  pointer-events: auto;
+  cursor: crosshair;
 }
 
 .hero-portrait-img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: min(64vh, 560px);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
-  transform: translate(10.5%, 4%);
   filter: drop-shadow(0 20px 34px rgba(22, 22, 22, 0.14));
   mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  transition: opacity 0.25s ease;
+}
+
+.hero-portrait-glitch {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  filter: drop-shadow(0 18px 30px rgba(22, 22, 22, 0.12));
+  mask-image: linear-gradient(to bottom, #000 0%, #000 89%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 89%, transparent 100%);
+  transition: opacity 0.3s ease;
+}
+
+.hero-portrait-wrap.is-glitch-ready .hero-portrait-glitch {
+  opacity: 1;
+}
+
+.hero-portrait-wrap.is-glitch-ready .hero-portrait-img {
+  opacity: 0;
 }
 
 /* Lateral Metadata Row */
@@ -2788,20 +2810,21 @@ img {
   }
 
   .hero-portrait-wrap {
-    width: min(82vw, 360px);
-    max-height: 42vh;
+    width: min(74vw, 310px);
+    max-height: 38vh;
     transform: none;
+    cursor: default;
   }
 
   .hero-portrait-img {
-    max-height: 42vh;
+    max-height: 38vh;
     transform: none;
   }
 
   .hero-meta-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
   }
 
   .hero-meta-left {
@@ -2826,9 +2849,18 @@ img {
     width: 100%;
     order: -1;
     justify-content: flex-start;
+    gap: 12px;
   }
 
   .hero-scroll-cue {
+    display: inline-flex;
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    font-size: 0.68rem;
+  }
+
+  .hero-scroll-cue .scroll-line {
     display: none;
   }
 

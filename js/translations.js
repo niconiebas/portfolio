@@ -85,7 +85,7 @@ window.TRANSLATIONS = {
       socialKicker: '03 · CAMPAÑAS & VISUAL DESIGN',
       socialHeading: 'Social & Key Visuals',
       socialDesc:
-        'Dirección de arte, key visuals y piezas de alto impacto visual pensadas para elevar la narrativa de marca y responder a objetivos concretos de campaña.',
+        'Dirección de arte, key visuals y piezas de alto impacto visual pensadas para elevar la narrativa de marca y responder a objetivos concretos de campaña. Los diseños se realizan combinando Figma, Photoshop e Illustrator en un mismo flujo de trabajo: de esta manera no solo se logra un excelente resultado, sino que también cobran más vida y profundidad.',
 
       challengeLabel: 'EL DESAFÍO',
       impactLabel: 'IMPACTO & ALCANCE',
@@ -272,7 +272,7 @@ window.TRANSLATIONS = {
       socialKicker: '03 · CAMPAIGNS & VISUAL DESIGN',
       socialHeading: 'Social & Key Visuals',
       socialDesc:
-        'Art direction, key visuals, and high-impact campaign creatives crafted to elevate brand narrative and deliver against concrete marketing goals.',
+        'Art direction, key visuals, and high-impact campaign creatives crafted to elevate brand narrative and deliver against concrete marketing goals. Every design is built by combining Figma, Photoshop, and Illustrator in a single workflow—not only achieving an outstanding result, but also bringing each piece to life with richer depth and texture.',
 
       challengeLabel: 'THE CHALLENGE',
       impactLabel: 'OUTCOME & SCOPE',
