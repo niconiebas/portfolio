@@ -561,6 +561,23 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: opacity 0.25s ease;
+}
+
+.hero-lockup.is-title-glitch-ready .hero-title--split {
+  opacity: 0;
+}
+
+.hero-title-glitch {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-lockup.is-title-glitch-ready .hero-title-glitch {
+  opacity: 1;
 }
 
 .hero-word-gap {

@@ -573,12 +573,506 @@
     }
   }
 
+  /* ========================================================================
+     TITLE GLITCH ENGINE (PORT / FOLIO behind portrait)
+     Shares exact monochrome B&W pixel-sort, vertical needle, scanline slice
+     & floating ASCII micro-code language so Hero feels 100% unified.
+     ======================================================================== */
+  class TitleGlitchEngine {
+    constructor(canvas, lockup, titleEl) {
+      this.canvas = canvas;
+      this.lockup = lockup;
+      this.titleEl = titleEl;
+      this.leftEl = titleEl.querySelector('.hero-word-left');
+      this.rightEl = titleEl.querySelector('.hero-word-right');
+      this.ctx = canvas.getContext('2d', { alpha: true });
+
+      this.srcCanvas = document.createElement('canvas');
+      this.srcCtx = this.srcCanvas.getContext('2d', { willReadFrequently: true });
+      this.cssW = 0;
+      this.cssH = 0;
+      this.srcW = 0;
+      this.srcH = 0;
+      this.padX = 48;
+      this.padY = 38;
+
+      this.hStreaks = [];
+      this.vNeedles = [];
+      this.glyphs = [];
+      this.slices = [];
+
+      this.pointer = {
+        inside: false,
+        x: 0.5,
+        y: 0.5,
+        energy: 0
+      };
+      this.pulse = 0;
+      this.time = 0;
+      this.lastTs = 0;
+      this.isVisible = true;
+      this.isReady = false;
+      this.rafId = null;
+
+      this.isCoarse =
+        window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+        window.innerWidth <= 820;
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      this.init();
+    }
+
+    rand(seed) {
+      const s = Math.sin(seed * 191.3 + 419.7) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    init() {
+      this.bindEvents();
+      const buildWhenReady = () => {
+        this.rebuild();
+        if (this.reducedMotion) {
+          this.renderFrame(0);
+        } else {
+          this.start();
+        }
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(buildWhenReady);
+      } else {
+        setTimeout(buildWhenReady, 180);
+      }
+    }
+
+    bindEvents() {
+      const hero = document.getElementById('home') || this.lockup;
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (this.isCoarse || !this.isVisible || !this.isReady) return;
+          const rect = this.canvas.getBoundingClientRect();
+          const inside =
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom;
+
+          this.pointer.inside = inside;
+          if (inside) {
+            this.pointer.x = (e.clientX - rect.left) / rect.width;
+            this.pointer.y = (e.clientY - rect.top) / rect.height;
+            this.pointer.energy = Math.min(1, this.pointer.energy + 0.3);
+          }
+        },
+        { passive: true }
+      );
+
+      hero.addEventListener('pointerdown', (e) => {
+        if (this.reducedMotion || !this.isReady) return;
+        const rect = this.canvas.getBoundingClientRect();
+        if (
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom
+        ) {
+          this.pointer.x = (e.clientX - rect.left) / rect.width;
+          this.pointer.y = (e.clientY - rect.top) / rect.height;
+          this.pulse = 1;
+        }
+      });
+
+      document.addEventListener('pointerleave', () => {
+        this.pointer.inside = false;
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          this.isCoarse =
+            window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+            window.innerWidth <= 820;
+          this.rebuild();
+          if (this.reducedMotion && this.isReady) this.renderFrame(0);
+        }, 140);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            this.isVisible = entries[0].isIntersecting;
+          },
+          { threshold: 0.01 }
+        );
+        io.observe(hero);
+      }
+    }
+
+    rebuild() {
+      if (!this.leftEl || !this.rightEl) return;
+      const lockRect = this.lockup.getBoundingClientRect();
+      const titleRect = this.titleEl.getBoundingClientRect();
+      if (!titleRect.width || !titleRect.height) return;
+
+      this.padX = this.isCoarse ? 26 : 64;
+      this.padY = this.isCoarse ? 24 : 44;
+
+      this.cssW = Math.round(titleRect.width + this.padX * 2);
+      this.cssH = Math.round(titleRect.height + this.padY * 2);
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.canvas.width = Math.round(this.cssW * dpr);
+      this.canvas.height = Math.round(this.cssH * dpr);
+      this.canvas.style.width = `${this.cssW}px`;
+      this.canvas.style.height = `${this.cssH}px`;
+      this.canvas.style.left = `${Math.round(titleRect.left - lockRect.left - this.padX)}px`;
+      this.canvas.style.top = `${Math.round(titleRect.top - lockRect.top - this.padY)}px`;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Offscreen rasterization of PORT & FOLIO at exact DOM positions
+      const sampleScale = this.isCoarse ? 1 : 1;
+      this.srcW = Math.max(1, Math.round(this.cssW * sampleScale));
+      this.srcH = Math.max(1, Math.round(this.cssH * sampleScale));
+      this.srcCanvas.width = this.srcW;
+      this.srcCanvas.height = this.srcH;
+
+      const sctx = this.srcCtx;
+      sctx.setTransform(sampleScale, 0, 0, sampleScale, 0, 0);
+      sctx.clearRect(0, 0, this.cssW, this.cssH);
+
+      const cs = window.getComputedStyle(this.titleEl);
+      sctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      sctx.fillStyle = cs.color || '#161616';
+      sctx.textBaseline = 'middle';
+      sctx.textAlign = 'left';
+      if ('letterSpacing' in sctx) {
+        sctx.letterSpacing = cs.letterSpacing;
+      }
+
+      const leftRect = this.leftEl.getBoundingClientRect();
+      const rightRect = this.rightEl.getBoundingClientRect();
+      const originX = titleRect.left - this.padX;
+      const originY = titleRect.top - this.padY;
+
+      // Measure visual vertical center accurately using actualBoundingBox
+      const drawWord = (word, rect) => {
+        const m = sctx.measureText(word);
+        const x = rect.left - originX;
+        const centerY = rect.top - originY + rect.height * 0.5;
+        const offset =
+          typeof m.actualBoundingBoxAscent === 'number' &&
+          typeof m.actualBoundingBoxDescent === 'number'
+            ? (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) * 0.5
+            : 0;
+        // textBaseline='alphabetic' gives pixel-accurate match with measureText
+        sctx.textBaseline = 'alphabetic';
+        sctx.fillText(word, x, centerY + offset);
+      };
+
+      drawWord(this.leftEl.textContent.trim(), leftRect);
+      drawWord(this.rightEl.textContent.trim(), rightRect);
+
+      const imgData = sctx.getImageData(0, 0, this.srcW, this.srcH).data;
+      this.sampleFeatures(imgData, this.srcW, this.srcH);
+
+      this.lockup.classList.add('is-title-glitch-ready');
+      this.isReady = true;
+    }
+
+    sampleFeatures(data, w, h) {
+      this.hStreaks = [];
+      this.vNeedles = [];
+      this.glyphs = [];
+      this.slices = [];
+
+      let seed = 101;
+      const rowStep = this.isCoarse ? 5 : 4;
+
+      // 1. Horizontal edge streaks from outer left/right edges of PORT & FOLIO
+      for (let y = 2; y < h - 2; y += rowStep) {
+        let leftEdge = -1;
+        let rightEdge = -1;
+        for (let x = 2; x < w - 2; x += 2) {
+          if (data[(y * w + x) * 4 + 3] > 140) {
+            if (leftEdge === -1) leftEdge = x;
+            rightEdge = x;
+          }
+        }
+        if (leftEdge === -1) continue;
+
+        const v = y / h;
+        const uLeft = leftEdge / w;
+        const uRight = rightEdge / w;
+
+        // Left outer streaks radiating off the "P"
+        if (this.rand(seed++) < 0.72) {
+          this.hStreaks.push({
+            u: uLeft,
+            v,
+            dir: -1,
+            baseLen: 10 + this.rand(seed++) * (this.isCoarse ? 20 : 48),
+            thickness: this.rand(seed++) > 0.6 ? 2 : 1,
+            alpha: 0.22 + this.rand(seed++) * 0.5,
+            phase: this.rand(seed++) * Math.PI * 2,
+            speed: 0.75 + this.rand(seed++) * 1.4
+          });
+        }
+
+        // Right outer streaks radiating off the "O"
+        if (this.rand(seed++) < 0.72) {
+          this.hStreaks.push({
+            u: uRight,
+            v,
+            dir: 1,
+            baseLen: 10 + this.rand(seed++) * (this.isCoarse ? 20 : 48),
+            thickness: this.rand(seed++) > 0.6 ? 2 : 1,
+            alpha: 0.22 + this.rand(seed++) * 0.5,
+            phase: this.rand(seed++) * Math.PI * 2,
+            speed: 0.75 + this.rand(seed++) * 1.4
+          });
+        }
+
+        // Floating ASCII glyphs along outer left/right flanks
+        if (this.rand(seed++) < (this.isCoarse ? 0.22 : 0.34)) {
+          this.glyphs.push({
+            u: uLeft - (12 + this.rand(seed++) * (this.isCoarse ? 14 : 38)) / w,
+            v,
+            dir: -1,
+            charIdx: Math.floor(this.rand(seed++) * GLYPHS.length),
+            size: this.isCoarse ? 7.5 + this.rand(seed++) * 2.5 : 8.5 + this.rand(seed++) * 3.5,
+            alpha: 0.2 + this.rand(seed++) * 0.48,
+            phase: this.rand(seed++) * Math.PI * 2,
+            speed: 0.8 + this.rand(seed++) * 1.6
+          });
+        }
+        if (this.rand(seed++) < (this.isCoarse ? 0.22 : 0.34)) {
+          this.glyphs.push({
+            u: uRight + (12 + this.rand(seed++) * (this.isCoarse ? 14 : 38)) / w,
+            v,
+            dir: 1,
+            charIdx: Math.floor(this.rand(seed++) * GLYPHS.length),
+            size: this.isCoarse ? 7.5 + this.rand(seed++) * 2.5 : 8.5 + this.rand(seed++) * 3.5,
+            alpha: 0.2 + this.rand(seed++) * 0.48,
+            phase: this.rand(seed++) * Math.PI * 2,
+            speed: 0.8 + this.rand(seed++) * 1.6
+          });
+        }
+      }
+
+      // 2. Vertical pixel-sort needles along top & subtle bottom edges of every letter
+      const colStep = this.isCoarse ? 8 : 6;
+      for (let x = 2; x < w - 2; x += colStep) {
+        let topEdge = -1;
+        let botEdge = -1;
+        for (let y = 2; y < h - 2; y += 2) {
+          if (data[(y * w + x) * 4 + 3] > 140) {
+            if (topEdge === -1) topEdge = y;
+            botEdge = y;
+          }
+        }
+        if (topEdge === -1) continue;
+
+        const u = x / w;
+        if (this.rand(seed++) < 0.62) {
+          this.vNeedles.push({
+            u,
+            v: topEdge / h,
+            dir: -1,
+            baseLen: 8 + this.rand(seed++) * (this.isCoarse ? 16 : 30),
+            width: this.rand(seed++) > 0.65 ? 1.6 : 1,
+            alpha: 0.18 + this.rand(seed++) * 0.46,
+            phase: this.rand(seed++) * Math.PI * 2,
+            speed: 0.75 + this.rand(seed++) * 1.5
+          });
+        }
+        if (this.rand(seed++) < 0.34) {
+          this.vNeedles.push({
+            u,
+            v: botEdge / h,
+            dir: 1,
+            baseLen: 6 + this.rand(seed++) * (this.isCoarse ? 12 : 20),
+            width: 1,
+            alpha: 0.14 + this.rand(seed++) * 0.34,
+            phase: this.rand(seed++) * Math.PI * 2,
+            speed: 0.65 + this.rand(seed++) * 1.3
+          });
+        }
+      }
+
+      // 3. Thin horizontal glitch slices inside the black letters
+      const sliceCount = this.isCoarse ? 10 : 18;
+      for (let i = 0; i < sliceCount; i++) {
+        this.slices.push({
+          u: 0.04 + this.rand(seed++) * 0.84,
+          v: 0.24 + this.rand(seed++) * 0.52,
+          w: 0.06 + this.rand(seed++) * 0.16,
+          h: 2 + Math.floor(this.rand(seed++) * (this.isCoarse ? 3 : 5)),
+          dir: this.rand(seed++) > 0.5 ? 1 : -1,
+          phase: this.rand(seed++) * Math.PI * 2,
+          speed: 0.9 + this.rand(seed++) * 2.0,
+          maxShift: this.isCoarse ? 6 : 12
+        });
+      }
+    }
+
+    localEnergy(u, v, t) {
+      let energy = 0.2 + 0.12 * Math.sin(t * 1.15 + u * 6.0);
+
+      if (this.isCoarse) {
+        const waveU = 0.5 + Math.cos(t * 0.85) * 0.48;
+        const d = Math.abs(u - waveU);
+        energy += Math.max(0, 1 - d / 0.36) * 0.65;
+      } else if (this.pointer.inside && this.pointer.energy > 0.02) {
+        const d = Math.hypot((u - this.pointer.x) * 1.3, v - this.pointer.y);
+        const radius = 0.34;
+        if (d < radius) {
+          const f = 1 - d / radius;
+          energy += f * f * (0.95 + this.pointer.energy * 0.45);
+        }
+      }
+
+      if (this.pulse > 0.02) {
+        energy += this.pulse * 0.85;
+      }
+      return Math.min(1.5, energy);
+    }
+
+    renderFrame(t) {
+      if (!this.srcW || !this.cssW) return;
+      const ctx = this.ctx;
+      const w = this.cssW;
+      const h = this.cssH;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Crisp base PORT / FOLIO typography
+      ctx.drawImage(this.srcCanvas, 0, 0, w, h);
+
+      // 2. Subtle horizontal glitch slices across letters
+      for (let i = 0; i < this.slices.length; i++) {
+        const s = this.slices[i];
+        const e = this.localEnergy(s.u + s.w * 0.5, s.v, t);
+        const trigger = Math.sin(t * s.speed * 2.1 + s.phase);
+        if (trigger < 0.32 && e < 0.68 && this.pulse < 0.15) continue;
+
+        const shiftPx = s.dir * s.maxShift * Math.max(0, e - 0.18) * (0.5 + 0.5 * trigger);
+        if (Math.abs(shiftPx) < 1) continue;
+
+        const sy = Math.round(s.v * h);
+        const sx = Math.round(s.u * w);
+        const sw = Math.round(s.w * w);
+        const sh = s.h;
+
+        ctx.clearRect(sx, sy, sw, sh);
+        ctx.drawImage(this.srcCanvas, sx, sy, sw, sh, sx + shiftPx, sy, sw, sh);
+      }
+
+      // 3. Horizontal monochrome streaks off P and O outer flanks
+      for (let i = 0; i < this.hStreaks.length; i++) {
+        const st = this.hStreaks[i];
+        const e = this.localEnergy(st.u, st.v, t);
+        const wave = 0.58 + 0.42 * Math.sin(t * st.speed + st.phase);
+        const len = st.baseLen * wave * (0.32 + e * 0.88);
+        if (len < 3) continue;
+
+        const x0 = st.u * w;
+        const y0 = st.v * h;
+        const x1 = x0 + st.dir * len;
+        const alpha = Math.min(0.84, st.alpha * (0.4 + e * 0.58));
+
+        const grad = ctx.createLinearGradient(x0, y0, x1, y0);
+        grad.addColorStop(0, `rgba(22, 22, 22, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.6, `rgba(22, 22, 22, ${(alpha * 0.4).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(22, 22, 22, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(Math.min(x0, x1), y0 - st.thickness * 0.5, Math.abs(len), st.thickness);
+
+        if (e > 0.6 && i % 3 === 0) {
+          ctx.fillStyle = `rgba(22, 22, 22, ${(alpha * 0.8).toFixed(3)})`;
+          ctx.fillRect(x1 - st.dir * 2, y0 - st.thickness * 0.5, 2, st.thickness);
+        }
+      }
+
+      // 4. Vertical pixel-sort needles rising off letter tops & subtle baseline drops
+      for (let i = 0; i < this.vNeedles.length; i++) {
+        const nd = this.vNeedles[i];
+        const e = this.localEnergy(nd.u, nd.v, t);
+        const wave = 0.52 + 0.48 * Math.cos(t * nd.speed * 1.15 + nd.phase);
+        const len = nd.baseLen * wave * (0.3 + e * 0.9);
+        if (len < 3) continue;
+
+        const x0 = nd.u * w;
+        const y0 = nd.v * h;
+        const y1 = y0 + nd.dir * len;
+        const alpha = Math.min(0.76, nd.alpha * (0.36 + e * 0.56));
+
+        const grad = ctx.createLinearGradient(x0, y0, x0, y1);
+        grad.addColorStop(0, `rgba(22, 22, 22, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.65, `rgba(22, 22, 22, ${(alpha * 0.32).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(22, 22, 22, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(x0 - nd.width * 0.5, Math.min(y0, y1), nd.width, Math.abs(len));
+      }
+
+      // 5. Floating monochrome ASCII micro-code fragments
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < this.glyphs.length; i++) {
+        const g = this.glyphs[i];
+        const e = this.localEnergy(g.u, g.v, t);
+        const osc = Math.sin(t * g.speed + g.phase);
+        const x = g.u * w + g.dir * (osc * 3 + e * 10);
+        const y = g.v * h + Math.cos(t * g.speed * 0.7 + g.phase) * 2;
+        const alpha = Math.min(0.78, g.alpha * (0.25 + e * 0.6) * (0.5 + 0.5 * Math.abs(osc)));
+        if (alpha < 0.08) continue;
+
+        const scramble = e > 0.55 ? Math.floor(t * 9 + i * 3) : 0;
+        const ch = GLYPHS[(g.charIdx + scramble) % GLYPHS.length];
+        ctx.font = `600 ${g.size.toFixed(1)}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = `rgba(22, 22, 22, ${alpha.toFixed(3)})`;
+        ctx.fillText(ch, x, y);
+      }
+    }
+
+    tick(ts) {
+      const dt = this.lastTs ? Math.min(0.05, (ts - this.lastTs) / 1000) : 0.016;
+      this.lastTs = ts;
+
+      if (this.isVisible && this.isReady) {
+        this.time += dt;
+        this.pointer.energy *= this.pointer.inside ? 0.96 : 0.9;
+        this.pulse *= 0.88;
+        this.renderFrame(this.time);
+      }
+
+      this.rafId = requestAnimationFrame((next) => this.tick(next));
+    }
+
+    start() {
+      if (!this.rafId) {
+        this.rafId = requestAnimationFrame((ts) => this.tick(ts));
+      }
+    }
+  }
+
   function bootstrap() {
     const wrap = document.querySelector('.hero-portrait-wrap');
     const img = wrap && wrap.querySelector('.hero-portrait-img');
     const canvas = document.getElementById('portrait-glitch-canvas');
     if (wrap && img && canvas) {
       new PortraitGlitchEngine(canvas, img, wrap);
+    }
+
+    const lockup = document.querySelector('.hero-lockup');
+    const titleEl = lockup && lockup.querySelector('.hero-title--split');
+    const titleCanvas = document.getElementById('title-glitch-canvas');
+    if (lockup && titleEl && titleCanvas) {
+      new TitleGlitchEngine(titleCanvas, lockup, titleEl);
     }
   }
 
